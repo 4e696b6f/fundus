@@ -2,157 +2,88 @@
 
 **Wofür:** Wiki durchsehen: Fehler, Veraltetes, Widersprüche, Lücken.
 
-Du prüfst und berichtest. Was sich eindeutig und klein beheben lässt
-(fehlender Gegenlink, rotes Frontmatter, abweichender `[!ich]`-Block,
-Bereich fehlt im Index), behebst du, mit neuem `updated:` und einer Zeile
-unter `## Verlauf` (`L04`). Alles andere schlägst du vor.
+Du prüfst und berichtest. Eindeutige kleine Fehler (fehlender Gegenlink, rotes
+Frontmatter, abweichender `[!ich]`-Block, fehlender Bereich im Index) behebst
+du direkt — mit neuem `updated:` und Zeile unter `## Verlauf` (`L04`). Alles
+andere schlägst du vor.
 
-## 0 · Zuerst das Prüfwerkzeug
+## 0 · Prüfwerkzeug (zuerst)
 
-- **Prüfwerkzeug:** `node agent/werkzeug/pruefen.js` im Wiki-Ordner (gilt
-  nicht das Systemdatum, mit `--heute JJJJ-MM-TT`). Es liest nur und meldet
-  je Befund den Prüfpunkt aus § 1 oder § 2, am Ende die Zeile `Zahlen:`.
-  Seine Befunde übernimmst du ungekürzt in den Bericht; selbst prüfst du
-  nur, was Urteil braucht: die Punkte mit *(du)*, § 3 und § 4.
-- **Läuft es nicht** (`agent/regeln/PROGRAMME.md`), prüfst du § 1 und § 2
-  von Hand, Punkt für Punkt, und sagst das unter *Wie geprüft*; denselben
-  Bericht zeigt `ansicht/uebersicht.html` unter „Prüfung“. Ein eigenes Skript legst du nicht im Wiki-Ordner ab.
-- **Nach jedem Auftrag, der Seiten ändert, und vor „Feierabend“** läuft nur
-  das Prüfwerkzeug, ohne Bericht und Log-Eintrag: *Muss behoben werden* und
-  was es zur Übergabe, zum Protokoll und zu Seiten dieses Auftrags meldet,
-  behebst du sofort, wenn es eindeutig und klein ist, sonst nennst du es der
-  Person in einer Zeile.
-- **Umfang:** `wiki/`, Übergabe und Eingang; `pruefen_bis:` jeder
-  Leitplanke, auch der eigenen und der Module, und jeder `MODUL.md`; HTML in
-  `eigen/ansichten/` und `ausgaben/`; nicht `agent/vorlagen/`, `handbuch/`
-  und `module/`. Links in Codeblöcken und Inline-Code zählen nie; Ziel eines
-  Links ist der Teil vor `|` oder `#`. Meta-Seiten
-  (`agent/regeln/SCHEMA.md` → *Dateinamen und Links*) zählen bei Links in
-  keiner Richtung.
-- **Heute:** nach `AGENTS.md` → *Sitzungsbeginn*; ein abweichendes Datum der
-  Person nennst du vor dem Bericht.
+- **Vollprüfung:** `node agent/werkzeug/pruefen.js` im Wiki-Ordner (bei
+  abweichendem Datum `--heute JJJJ-MM-TT`; abweichendes Datum vor dem Bericht
+  nennen). Es prüft deterministisch den gesamten Aufbau, Links, Frontmatter,
+  Stimme, Dateinamen, Tags, Quellenpfade, Wochentage, Protokoll, Index,
+  Leitfragen, Übergabe, Eingangs-Stau, `[!ich]`-Wortlaut für Textquellen,
+  `L05`-Ansichten und alle `pruefen_bis:`/`verfaellt:`-Daten (inkl. Leitplanken
+  und Module) und liefert am Ende `Zahlen:`. Übernimm alle Befunde ungekürzt.
+- **Läuft Node nicht** (`agent/regeln/PROGRAMME.md`): denselben Bericht zeigt
+  `ansicht/uebersicht.html` → *Prüfung*; sonst prüfst du die Regeln aus
+  `agent/regeln/SCHEMA.md` von Hand und vermerkst das unter *Wie geprüft*. Kein
+  eigenes Skript im Wiki-Ordner ablegen.
+- **Kurzlauf nach jeder Seitenänderung und vor „Feierabend“:** nur
+  `pruefen.js` ohne Bericht und Log-Eintrag; *Muss behoben werden* und Befunde
+  zum aktuellen Auftrag direkt beheben, wenn eindeutig und klein, sonst in
+  einer Zeile nennen.
 
-## 1 · Aufbau
+## 1 · Urteilspunkte zu Aufbau & Verfall
 
-Die Prüfpunkte des Werkzeugs stehen nur hier und in § 2, unter dem Namen,
-den es meldet. **M** heißt *Muss behoben werden*, **K** *Zur Kenntnis*, ohne
-Angabe *Sollte behoben werden*.
+Ergänzend zum Prüfwerkzeug (nur was Urteil oder Handlungsregeln braucht):
 
-- **Tote Links** (M): `[[ziel]]` ohne Seite, auch wenn nur eine gleichnamige
-  Datei in Bestand oder Modul passt.
-- **Doppelte Dateinamen** (M): ein Name zweimal in `wiki/`. Gleicht eine
-  Seite einer Datei in `quellen/bestand/` oder `module/`: K (`L01`).
-  Umbenennen schlägst du nur vor.
-- **Waisen:** Seite ohne eingehenden Link. Einzige Seite ihres Bereichs: K.
-- **Fehlende Gegenlinks:** A verlinkt B, B nicht A.
-- **Zu wenig Links:** `agent/regeln/SCHEMA.md` → *Wann eine Seite fertig
-  ist*.
-- **Frontmatter:** Pflichtfeld fehlt oder leer, Wert nicht in der Liste,
-  `sicherheit:` bei einer `notiz` (`agent/regeln/SCHEMA.md` →
-  *Frontmatter*). Fehlt der Block oder parst er nicht: M. *(du)*: `quellen:`
-  bei einer `notiz` aus einer Datei, `verfaellt:` bei einer `meta`-Seite.
-- **Stimme:** `notiz` ohne `stimme: ich`; `[!ich]`-Block bei `stimme: agent`;
-  `gemischt` ohne Block.
-- **Pflichtabschnitte:** `agent/regeln/SCHEMA.md` → *Aufbau einer Seite*;
-  fehlt nur `## Verlauf`: *Zur Kenntnis*.
-- **Dateinamen:** `agent/regeln/SCHEMA.md` → *Dateinamen und Links*, auch
-  für Ordner; `bruecke` außerhalb von `wiki/bruecken/`.
-- **Erster Tag:** nicht der Bereich.
-- **Einzel-Tags:** Thementag auf nur einer Seite.
-- **Quellenpfade** (M): `quellen:` nennt eine fehlende Datei. Liegt sie
-  nicht in Archiv, Bestand oder Modul: *Sollte*.
-- **Gelesen** (K): `quelle` ohne `gelesen:`; du trägst es nach, wenn du die
-  Seite das nächste Mal anfasst.
-- **Datum in der Zukunft** (M): `created:`, `updated:`, Log-Eintrag oder
-  Übergabe nach heute.
-- **Wochentag** (M): Wochentag passt nicht zum Datum dahinter, in `wiki/`
-  und `ausgaben/`.
-- **Protokoll:** Kopfzeile, Vorgang, Titel oder Reihenfolge der Daten nicht
-  nach `agent/regeln/SCHEMA.md` → *Protokoll*. Ältere Einträge meldest du
-  nur.
-- **Index:** Ein Ordner in `wiki/` (auch `bruecken`, `muster`) fehlt dort;
-  `Tempo:` nicht `langsam`, `mittel`, `schnell`. Ohne `Tempo:`: K.
-- **Leitfragen:** Zeile nicht nach `agent/regeln/SCHEMA.md` → *Leitfragen*.
-- **Übergabe:** Format oder Zahlen nicht nach
-  `agent/ablaeufe/feierabend.md` § 1. Eingangsdatei ohne Zeile, anderer
-  Zeilenanfang unter *Offen*: K.
-- **Stau im Eingang:** Datei liegt länger als zwei Wochen dort. Mit
-  `Entschieden:`: K, du nennst die Entscheidung, statt zu fragen.
-- **Wortlaut:** `[!ich]`-Block weicht von seiner Rohdatei ab, soweit sie
-  Text ist (`.md`, `.txt`; sonst § 4).
-- **Ansichten** (Suche wie `agent/ablaeufe/ansicht-bauen.md` § 4): Verstoß
-  gegen `L05` in einer, die du gebaut hast (`<meta name="fundus-kern">`
-  oder Log `ansicht`): M; in einer der Person: K, ändern nur auf Auftrag.
-  Andere Hauptversion von `fundus-kern` als `KERN_VERSION` in
-  `ansicht/uebersicht.html`: *Sollte*.
+- **Frontmatter-Urteil:** `quellen:` bei `notiz` aus Datei vorhanden?
+  `verfaellt:` bei standbezogener `meta`-Seite gesetzt?
+- **Alte Quelle, schnelles Thema:** `status: aktiv`, jüngste Quelle älter als
+  Bereichs-`Tempo:` im Index (`schnell`: 1 Jahr, `mittel`: 3 Jahre, `langsam`:
+  keine; fehlt `Tempo:`, Grenze setzen und nennen).
+- **Feld gegen Text:** Nennt der Text ein künftiges Gültigkeitsende, das nicht
+  zu `pruefen_bis:`/`verfaellt:` passt → Person fragen statt ändern.
+- **Umgang mit Werkzeug-Befunden:**
+  - Abgelaufene Seite → „neu prüfen“ (`status: veraltet` erst mit neuer Quelle,
+    `L04`); abgelaufene `meta`-Seite mit `verfaellt:` → *Zur Kenntnis*.
+  - Abgelaufene Leitplanke (auch Modul) → *Muss* (gilt bis Update weiter);
+    abgelaufene `MODUL.md` → Update vorschlagen, in `module/` nichts ändern
+    (`L01`).
+  - `L05`-Verstoß in agentengebauter Ansicht (`<meta name="fundus-kern">` oder
+    Log `ansicht`) → *Muss*; in einer Ansicht der Person → *Zur Kenntnis*.
+  - Doppelte Dateinamen → Umbenennen nur vorschlagen (`L04`).
 
-## 2 · Verfall
-
-- **Verfall:** `pruefen_bis:` oder `verfaellt:` ist vorbei oder kein Datum.
-  - Seite: „neu prüfen“; `status: veraltet` erst, wenn eine Quelle einen
-    neuen Stand belegt (`L04`).
-  - `meta`-Seite mit `verfaellt:` (K): Sie bleibt.
-  - Leitplanke, auch eines Moduls (M): Sie gilt weiter, bis ein Update sie
-    ersetzt.
-  - `MODUL.md`: Update vorschlagen (`handbuch/MODULE.md` → *Einhängen*), in
-    `module/` nichts markieren (`L01`).
-  - Bald fällig (K): dasselbe in den nächsten zwei Wochen.
-- **Alte Quelle, schnelles Thema** *(du)*: `status: aktiv`, jüngste Quelle
-  älter als die Grenze des Bereichs. Sie folgt `Tempo:` im Index
-  (`schnell`: ein Jahr, `mittel`: drei Jahre, `langsam`: keine); ohne
-  `Tempo:` setzt du sie und nennst sie.
-- **Feld gegen Text** *(du)*: Nennt der Text ein künftiges Gültigkeitsende,
-  das nicht zu `pruefen_bis:` oder `verfaellt:` passt, fragst du die Person,
-  statt zu ändern.
-
-## 3 · Denken
+## 2 · Denken
 
 - **Widersprüche:** Hat eine neue Quelle einen offenen Eintrag in
-  `wiki/meta/widersprueche.md` geklärt (`agent/regeln/SCHEMA.md` →
-  `sicherheit:`)?
-- **Themenseiten:** Bereiche mit vielen Quellen, aber keiner
-  `begriff`-Seite.
-- **Dubletten:** kaum verlinkte Seiten, die dasselbe sagen wie eine andere,
-  beide genannt; `mehrwert: niedrig` setzen (`agent/regeln/LINSEN.md`),
-  Zusammenlegen nur vorschlagen (`L04`).
-- **Leitfragen:** Trägt eine Seite eine offene Frage, schlägst du
-  „beantwortet“ vor (`agent/regeln/SCHEMA.md` → *Leitfragen*), im Bericht
-  ein Satz. Zurückholen nach *Offen* → *Selbst behoben*.
-- **Einstieg im Index:** je Bereich neu bestimmen (`agent/regeln/SCHEMA.md`
-  → *Index*); geändert → *Selbst behoben*.
-- **Lücken:** Fragen, die in mehreren Seiten unter `## Offene Fragen`
-  stehen, und oft verlinkte Themen ohne eigene Seite kommen nach
-  `wiki/meta/luecken.md`.
+  `wiki/meta/widersprueche.md` geklärt (`agent/regeln/SCHEMA.md` → `sicherheit:`)?
+- **Themenseiten:** Bereiche mit vielen Quellen, aber ohne `begriff`-Seite?
+- **Dubletten:** Kaum verlinkte Seiten gleichen Inhalts → beide nennen,
+  `mehrwert: niedrig` setzen (`agent/regeln/LINSEN.md`), Zusammenlegen nur
+  vorschlagen (`L04`).
+- **Leitfragen:** Trägt eine Seite eine offene Leitfrage → „beantwortet“
+  vorschlagen (`SCHEMA.md` → *Leitfragen*); Zurückholen nach *Offen* → *Selbst
+  behoben*.
+- **Einstieg im Index:** je Bereich neu bestimmen (`SCHEMA.md` → *Index*);
+  Änderung → *Selbst behoben*.
+- **Lücken:** Wiederkehrende Fragen unter `## Offene Fragen` und oft verlinkte
+  Themen ohne Seite nach `wiki/meta/luecken.md` eintragen.
 
-## 4 · Wortlaut und Belege
+## 3 · Wortlaut und Belege
 
-Umfang: seit der letzten Prüfung neue oder geänderte Seiten (`wiki/log.md`),
-von den übrigen eine Stichprobe, genannt unter *Wie geprüft*.
+Umfang: seit letzter Prüfung neue oder geänderte Seiten (Tail von
+`wiki/log.md` seit letztem `pruefen`), vom Rest eine Stichprobe (unter *Wie
+geprüft* nennen).
 
-- **`[!ich]`-Blöcke mit Rohdatei** (die Seite nennt in `quellen:` eine Datei
-  in `quellen/archiv/`, oder der Block verlinkt die Seite, von der er
-  stammt): Ist die Rohdatei kein Text oder lief das Prüfwerkzeug nicht,
-  hältst du jeden Block, auch jede Kopie, Zeile für Zeile gegen sie
-  (`agent/regeln/SCHEMA.md` → *Die Stimme der Person*, mit den erlaubten
-  Abweichungen). Einen abweichenden kopierst du neu; steht er auf einer
-  Seite mit `stimme: agent`, setzt du `gemischt`. Beides → *Selbst behoben*.
-- **Ohne Rohdatei** (Zeile `*im Gespräch am …*` oder
-  `*aus dem Steckbrief am …*`, oder von der Person im Wiki geschrieben):
-  kein Abgleich.
-- **Fundstelle je Kernaussage:** Jede Aussage unter `## Kernaussagen` nennt,
-  wo sie sich nachprüfen lässt.
-- **Stichprobe:** drei Kernaussagen von `begriff`- oder `bruecke`-Seiten (gibt
-  es weniger, alle), möglichst mit Zahlen und aus verschiedenen Bereichen,
-  gelesen gegen die Quellseite, bei einer Brücke gegen die Seite, von der die
-  Aussage stammt, und diese gegen die Rohdatei. Verdichtungsfehler → *Muss
-  behoben werden*, Satz der Seite und der Quelle nebeneinander: **Zahl**
-  anders, gerundet, falsche Bezugsgröße · **Richtung** umgekehrt ·
-  **Bedingung** der Quelle fehlt · **Zeitraum** verschoben.
-- **Keine Ausrede:** Was du beim Aufnehmen lesen konntest (auch ein PDF),
-  kannst du prüfen; „nicht abgleichbar“ gibt es nicht. Geht es wirklich
-  nicht, steht die Aussage mit Grund unter *Wie geprüft*.
+- **`[!ich]`-Blöcke:** Für Textquellen deckt `pruefen.js` (bzw.
+  `node agent/werkzeug/pruefen.js verify-ich <wikiseite>`) den Wortlaut ab. Für
+  Nicht-Text-Rohdateien (PDF) oder ohne Node Zeile für Zeile gegen die Rohdatei
+  prüfen (`SCHEMA.md` → *Die Stimme der Person*); Abweichung neu kopieren und
+  `stimme: gemischt` korrigieren → *Selbst behoben*. Blöcke ohne Rohdatei
+  (`*im Gespräch …*`, `*aus dem Steckbrief …*`) nicht abgleichen.
+- **Fundstellen:** Jede Aussage unter `## Kernaussagen` nennt ihre Fundstelle.
+- **Stichprobe:** Drei Kernaussagen von `begriff`- oder `bruecke`-Seiten (sonst
+  alle), möglichst mit Zahlen aus verschiedenen Bereichen, gegen Quellseite und
+  Rohdatei prüfen. Verdichtungsfehler (falsche Zahl/Bezugsgröße, umgekehrte
+  Richtung, fehlende Bedingung, verschobener Zeitraum) → *Muss behoben werden*,
+  mit Satz der Seite und Quelle nebeneinander.
+- **Keine Ausrede:** Was beim Aufnehmen lesbar war (auch PDF), ist prüfbar;
+  echte Hindernisse mit Grund unter *Wie geprüft* nennen.
 
-## 5 · Bericht
+## 4 · Bericht und Abschluss
 
 ```markdown
 ## Prüfung [Datum]
@@ -164,18 +95,14 @@ von den übrigen eine Stichprobe, genannt unter *Wie geprüft*.
 ### Wie geprüft
 ```
 
-Ein leerer Abschnitt bleibt mit „nichts“ stehen. Unter *Wie geprüft* steht,
-ob das Prüfwerkzeug lief oder du von Hand geprüft hast, die Zahl der
-abgeglichenen und der nicht geprüften `[!ich]`-Blöcke, die Stichprobe und
-was du nicht prüfen konntest.
+Leere Abschnitte mit „nichts“ stehen lassen. Unter *Wie geprüft*: ob
+`pruefen.js` lief, Anzahl abgeglichener/nicht geprüfter `[!ich]`-Blöcke,
+Stichprobe und Prüfgrenzen. Als `wiki/meta/pruefung-<datum>.md` (mit
+`verfaellt:` +1 Monat) nur auf Wunsch speichern.
 
-Als Datei `wiki/meta/pruefung-<datum>.md` speicherst du den Bericht nur auf
-Wunsch, mit `verfaellt:` einen Monat später.
-
-## 6 · Nach dem Bericht
-
-- **Log:** ein Eintrag vom Typ `pruefen`. Ein fehlendes Ziel steht darin in
-  Backticks, nicht als `[[ziel]]`.
-- **Übergabe:** die ersten vier Zeilen unter *Nicht vergessen* neu (*Quellen
-  seit letzter Prüfung* jetzt 0) und die `Rückfrage:`-Zeilen aus § 3, nach
-  `agent/ablaeufe/feierabend.md` § 1. Alles andere bleibt.
+Danach:
+- **Log:** Eintrag `pruefen` in `wiki/log.md` (fehlende Linkziele in Backticks,
+  nie als `[[ziel]]`).
+- **Übergabe:** die ersten vier Zeilen unter *Nicht vergessen* neu (`Quellen
+  seit letzter Prüfung: 0` aus `pruefen.js stand`/`Zahlen:`) und neue
+  `Rückfrage:`-Zeilen aus § 2 (`agent/ablaeufe/feierabend.md` § 1).

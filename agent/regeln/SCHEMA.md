@@ -1,49 +1,46 @@
-# SCHEMA — Seitenformat
+# SCHEMA — Seiten-, Datei- und Protokollformat
+
+Muster-Seiten: `handbuch/beispiele/` (erfunden, keine Wiki-Seiten).
 
 ## Seitentypen
 
 - `quelle`: Zusammenfassung einer einzelnen Rohquelle; der Beleg
-- `begriff`: die **Themenseite** zu einem Gegenstand, Konzept oder Muster,
-  über alle Quellen hinweg; hier schlägt man nach
-- `bruecke`: Verbindung zwischen zwei oder mehr Bereichen
+- `begriff`: **Themenseite** zu einem Gegenstand, Konzept oder Muster über alle
+  Quellen hinweg; hier schlägt man nach
+- `bruecke`: Verbindung zwischen zwei oder mehr Bereichen (`wiki/bruecken/`)
 - `akteur`: öffentlich handelnde Person, Organisation, Institution (`L03`)
-- `projekt`: ein Vorhaben der Person, mit Stand und Fristen
-- `notiz`: ein eigener Gedanke der Person, kurz und für sich lesbar
+- `projekt`: Vorhaben der Person, mit Stand und Fristen
+- `notiz`: eigener Gedanke der Person, kurz und für sich lesbar
 - `meta`: Prüfberichte, Lücken, Widersprüche, Befunde
 
 Der Typ steht im Frontmatter, nicht im Pfad. Ordner in `wiki/` sind
-Themenbereiche (`wiki/lernen/`), benannt wie Dateien; eine Seite hat genau
-einen. Neben `wiki/meta/` sind `wiki/bruecken/` (jede `bruecke`-Seite) und
-`wiki/muster/` (Musterseiten, `agent/regeln/LINSEN.md` → *Gleiche Form*)
-keine Themenbereiche und stehen nicht in `SOUL.md`.
+Themenbereiche (`wiki/lernen/`), benannt wie Dateien; jede Seite liegt in genau
+einem Ordner. `wiki/meta/`, `wiki/bruecken/` und `wiki/muster/` sind keine
+Themenbereiche und stehen nicht in `SOUL.md`.
 
 ## Dateinamen und Links
 
-- Kleinbuchstaben, Bindestriche, keine Umlaute im Dateinamen:
-  `spaced-repetition.md`.
-- `quelle`-Seiten tragen `quelle-` vorn: `quelle-artikel-wiederholen.md`.
-- Notizen tragen das Datum vorn: `2026-09-23-kurztitel.md`, das Datum aus der
-  Notiz, sonst das der Aufnahme.
-- Musterseiten heißen `muster-<wert>.md` nach ihrem `gleiche_form:`-Wert
-  (`muster-rueckkopplung-verzoegert.md`). Eine Brücke heißt nie wie ein
-  `gleiche_form:`-Wert.
-- Jeder Dateiname in `wiki/` kommt im Vault nur einmal vor, Groß- und
-  Kleinschreibung zählt nicht (Ordner mit Punkt vorn ausgenommen). Vor dem
-  Anlegen suchst du ihn; ist er belegt, änderst du den Kurztitel. Die festen
-  Namen (`index`, `log`, die Seiten in `wiki/meta/`) bleiben, auch wenn der
-  Bestand oder ein Modul denselben Namen mitbringt.
-- Links als `[[dateiname]]`. **In beide Richtungen:** Verlinkt A auf B, bekommt
-  B einen Link zurück auf A, mit einem Halbsatz, warum. Ausgenommen sind, in
-  beide Richtungen, Meta-Seiten (`wiki/index.md`, `wiki/log.md`, alles in
-  `wiki/meta/`), nicht aber `wiki/bruecken/` und `wiki/muster/`.
-- Auf eine Moduldatei verlinkst du mit Pfad:
-  `[[module/<modulname>/<datei>|Kurzname]]`; der Link zählt als ausgehender,
-  ohne Gegenlink (`L01`). Ebenso auf eine Datei im Bestand:
-  `[[quellen/bestand/<pfad>|Titel]]`, `.md` ohne Endung, andere mit.
+- Kleinbuchstaben, Bindestriche, keine Umlaute: `spaced-repetition.md`.
+- Präfixe: `quelle-<kurztitel>.md` für `quelle`; `JJJJ-MM-TT-<kurztitel>.md`
+  für `notiz` (Datum aus der Notiz, sonst Aufnahmetag); `muster-<wert>.md` für
+  Musterseiten nach `gleiche_form:` (eine Brücke heißt nie wie ein
+  `gleiche_form:`-Wert).
+- **Eindeutigkeit:** Jeder Dateiname in `wiki/` kommt im Vault nur einmal vor
+  (Groß-/Kleinschreibung egal, Punkt-Ordner ausgenommen). Vor dem Anlegen
+  prüfen; bei Konflikt Kurztitel ändern. Feste Meta-Namen (`index`, `log`,
+  `wiki/meta/*`) bleiben auch bei Gleichstand mit Bestand oder Modul.
+- **Links (`[[dateiname]]`):** In beide Richtungen, je mit Halbsatz zur
+  Begründung; mindestens zwei ausgehende Links je Seite (hat der Bereich erst
+  zwei Seiten, genügt einer; die erste Seite allein braucht keinen; keine
+  Füll-Links).
+- **Ausnahmen (ohne Gegenlink):** Meta-Seiten (`wiki/index.md`, `wiki/log.md`,
+  `wiki/meta/*`, in beiden Richtungen; nicht aber `wiki/bruecken/` und
+  `wiki/muster/`); Ausgaben (`ausgaben/`); Moduldateien als
+  `[[module/<modulname>/<datei>|Kurzname]]` (`L01`); Bestandsdateien als
+  `[[quellen/bestand/<pfad>|Titel]]` (`.md` ohne Endung, andere mit). Modul-
+  und Bestandslinks zählen als ausgehend.
 
 ## Frontmatter
-
-Beispiel (`begriff` in `wiki/lernen/`):
 
 ```yaml
 ---
@@ -61,79 +58,59 @@ gegenposition: 'Wer nur verteilt wiederholt, übt Abrufen, nicht Verstehen.'
 ---
 ```
 
-**Pflichtfelder** — nur hier verbindlich:
+**Pflicht- und Linsenfelder** (einzige verbindliche Matrix; leere Werte `''`,
+`[]` gelten als nicht gesetzt):
 
-| Feld | Pflicht bei |
-|---|---|
-| `title`, `type`, `tags`, `created`, `updated`, `status`, `stimme` | jeder Seite |
-| `sicherheit` | jeder Seite außer `notiz`; dort steht das Feld nicht |
-| `quellen` | `quelle`; `notiz`, die aus einer Datei in `quellen/` entsteht |
-| `gelesen` | `quelle` |
-| `gegenposition` | `begriff`, `bruecke` |
-| `gleiche_form` | `bruecke` |
-| `verfaellt` | `meta`-Seite, die einen Stand festhält (siehe *Befunde mit Verfallsdatum*) |
+| Feld | Pflicht bei | Wahlweise bei |
+|---|---|---|
+| `title`, `type`, `tags`, `created`, `updated`, `status`, `stimme` | jeder Seite | — |
+| `sicherheit` | jeder Seite außer `notiz` (dort weglassen!) | — |
+| `quellen` | `quelle`; `notiz` aus Datei in `quellen/` | übrigen Typen (Pfad in `quellen/archiv/`, `quellen/bestand/` oder `module/`) |
+| `gelesen` | `quelle` | — |
+| `gegenposition` | `begriff`, `bruecke` | `notiz` mit These |
+| `gleiche_form` | `bruecke` | `begriff`, `notiz` |
+| `verfaellt` | `meta`-Befund zu einem Stand | — |
+| `aliases`, `pruefen_bis` | — | allen Seiten |
+| `ursache_*`, `mehrwert` (`agent/regeln/LINSEN.md`) | — | `begriff`, `bruecke`, `notiz` (`mehrwert` beim Prüfen) |
 
-Wahlweise: `aliases` (Synonyme für die Suche), `pruefen_bis`, die übrigen
-Linsen-Felder aus `agent/regeln/LINSEN.md`, `quellen` bei allen anderen Typen. Ein
-leerer Wert (`''`, `[]`) zählt nicht als gesetzt.
+**Feldregeln:**
 
-**`created:`** ist der Tag des Anlegens. Das Datum einer älteren Notiz steht
-in ihrem Dateinamen, das einer Quelle im ersten Absatz der `quelle`-Seite.
-
-**`gelesen:`** `'ganz'` oder der Ausschnitt mit Suchweg, etwa
-`'S. 28–35 von 492; gesucht: einladung, frist, ladung'`
-(`agent/ablaeufe/aufnehmen.md` § 1). Fehlt es auf einer Seite von vor 0.6,
-ist das *Zur Kenntnis*, kein Fehler.
-
-**`sicherheit:`** ist dein Urteil über die Belege der Kernaussagen, nicht über
-das Thema oder deine Zustimmung; eine einzelne Werbequelle ist `niedrig`.
-
-- **Widerspruch:** `strittig` wird die Themenseite, auf der beide Aussagen
-  nebeneinander stehen (`agent/ablaeufe/aufnehmen.md` § 4), gleich wie gut
-  die Quellen sind; `strittig` geht jedem Wert vor. Die `quelle`-Seiten
-  behalten ihren Wert. Die Zeile in `wiki/meta/widersprueche.md` folgt dem
-  Format dort; bei einer Moduldatei kann die Person ihn über `kontakt:` in
-  der `MODUL.md` melden.
-- **Geklärt:** Löst eine neue Quelle einen offenen Widerspruch, ersetzt du
-  am Zeilenende `offen` durch `geklärt JJJJ-MM-TT: wie · Fundstelle` und
-  sagst es der Person. Bis zu ihrem Ja bleibt die Seite `strittig` und die
-  Zeile unter *Offen*, danach kommt sie nach *Entschieden*.
-
-**`stimme:`** `ich` = der Hauptteil ist wörtlich die Person (`notiz`),
-`agent` = deine Zusammenfassung, `gemischt` = beides, die Person im
-`> [!ich]`-Block; stellst du einen in eine Seite mit `stimme: agent`, setzt
-du im selben Arbeitsgang `gemischt`. Eine `notiz` bleibt `ich`; was du
-ergänzt, steht unter der Zeile `*Ergänzt vom Agenten:*` direkt nach dem
-Wortlaut der Person.
-
-**`pruefen_bis:`** nur, wenn eine Kernaussage an Preis, Frist, Rechtsstand,
-Zuständigkeit oder einer laufenden Lage hängt. Der Wert ist das früheste
-Datum, an dem sie ungültig wird oder neu zu prüfen ist; danach meldet
-`agent/ablaeufe/pruefen.md` die Seite.
-
-- Das Datum kommt aus der Quelle. Nennt sie keins, fragst du die Person,
-  statt eines zu errechnen; bis zur Antwort steht keins.
-- Studien, Satzungen, Bücher: Stand im ersten Absatz, kein `pruefen_bis:`.
-- Gültigkeitsende beim Aufnehmen schon vorbei: Die Aussage steht als
-  veraltet im Text („galt bis 31.03.2026“), die Lücke kommt nach
-  `wiki/meta/luecken.md`.
-- Eine datierte Nebenangabe (Anmeldeschluss) gibt kein `pruefen_bis:`,
-  sondern eine Frist in der Übergabe (`agent/ablaeufe/feierabend.md`).
-
-**Moduldateien als Beleg:** Stützt sich eine Seite auf eine Moduldatei, steht
-deren Pfad in `quellen:` (`'module/<modulname>/<datei>'`), und die Seite
-übernimmt deren `pruefen_bis:`, sonst das der `MODUL.md`, auch ohne eigenen
-datierten Kernstoff; ein früheres eigenes Datum bleibt.
-
-**`tags:`** Der erste Tag ist der Bereich, also der Ordnername (`meta` bei
-`meta`-Seiten); eine Brücke trägt zuerst `bruecke`, dann die verbundenen
-Bereiche: `[bruecke, sport, sprache]`. Einen Thementag setzt du erst, wenn
-eine zweite Seite ihn braucht, dann auf beiden. Kleinbuchstaben, keine Umlaute, ohne `#`, ohne Punkte, nicht rein aus Ziffern
-(`jahr-2026` statt `2026`).
-
-**Anführungszeichen:** `title`, `aliases` und jedes freie Textfeld stehen in
-einfachen Anführungszeichen, sobald ein Doppelpunkt, ein `#` oder ein
-`[[Link]]` darin vorkommt.
+- **`created:`** Tag des Anlegens. Das Datum einer älteren Notiz steht im
+  Dateinamen, das einer Quelle im ersten Absatz der `quelle`-Seite.
+- **`gelesen:`** `'ganz'` oder Ausschnitt samt Suchweg, z. B.
+  `'S. 28–35 von 492; gesucht: einladung, frist'`. Fehlt es auf einer Seite von
+  vor 0.6, ist das *Zur Kenntnis*.
+- **`sicherheit:`** Urteil über die Belege der Kernaussagen (einzelne
+  Werbequelle → `niedrig`; schwache Quelle im Text benennen).
+  - **Widerspruch:** `strittig` geht jedem Wert vor und gilt auf der
+    Themenseite, auf der beide Aussagen stehen; die `quelle`-Seiten behalten
+    ihren Wert. Eintrag in `wiki/meta/widersprueche.md` (Format unten); bei
+    einer Moduldatei kann die Person über `kontakt:` in `MODUL.md` melden.
+  - **Geklärt:** Löst eine neue Quelle einen offenen Widerspruch, am Zeilenende
+    `offen` → `geklärt JJJJ-MM-TT: wie · Fundstelle` setzen und melden. Bis zum
+    Ja der Person bleibt die Seite `strittig` und die Zeile unter *Offen*,
+    danach nach *Entschieden*.
+- **`stimme:`** `ich` (Hauptteil wörtlich Person, `notiz`), `agent`
+  (Zusammenfassung), `gemischt` (beides, Person in `> [!ich]`). Kommt ein
+  `[!ich]`-Block in eine `agent`-Seite, sofort auf `gemischt` umstellen. Eine
+  `notiz` bleibt `ich`; Agenten-Ergänzungen stehen unter `*Ergänzt vom Agenten:*`
+  direkt nach dem Wortlaut.
+- **`pruefen_bis:`** Nur setzen, wenn eine Kernaussage an Preis, Frist,
+  Rechtsstand, Zuständigkeit oder laufender Lage hängt (frühestes
+  Ungültigkeits-/Prüfdatum aus der Quelle; fehlt es, Person fragen statt
+  errechnen). Studien/Satzungen/Bücher: Stand im ersten Absatz, kein
+  `pruefen_bis:`. Schon abgelaufen → im Text als veraltet markieren („galt bis
+  …“) + Lücke in `wiki/meta/luecken.md`. Datierte Nebenangabe (Anmeldeschluss)
+  → kein `pruefen_bis:`, sondern `Frist` in der Übergabe.
+- **Moduldateien als Beleg:** Pfad `'module/<modulname>/<datei>'` in `quellen:`
+  und deren `pruefen_bis:` (sonst das der `MODUL.md`) übernehmen; ein früheres
+  eigenes Datum bleibt.
+- **`tags:`** Erster Tag = Ordnername (`meta` bei `meta`; bei `bruecke`:
+  `[bruecke, bereich-a, bereich-b]`). Thementag erst ab der zweiten Seite
+  (dann auf beiden). Kleinbuchstaben, keine Umlaute, kein `#`/Punkt, nicht nur
+  Ziffern (`jahr-2026`).
+- **Anführungszeichen:** `title`, `aliases` und freie Textfelder in `'...'`,
+  sobald `:`, `#` oder `[[` vorkommt (Obsidian muss ohne roten Block parsen).
 
 ## Die Stimme der Person
 
@@ -142,52 +119,30 @@ einfachen Anführungszeichen, sobald ein Doppelpunkt, ein `#` oder ein
 > Wörtlich, was die Person gesagt oder notiert hat. Nicht geglättet.
 ```
 
-Alles im Block ist die Person, alles außerhalb Quelle oder deine
-Zusammenfassung.
+Alles im Block ist die Person, alles außerhalb Quelle oder Zusammenfassung.
 
-**Kopieren:** Jeden `[!ich]`-Block kopierst du aus der Rohdatei in `quellen/`,
-nie aus dem Gedächtnis oder von einer anderen Wiki-Seite, auch die zweite
-Stelle desselben Zitats, auch im selben Arbeitsgang. Steht der Block nicht auf
-der Seite der Notiz oder Quelle selbst, verlinkst du bei ihm diese Seite.
-
-**Erlaubte Abweichungen vom Wortlaut**, nur diese:
-
-- Vor jede Zeile kommt `> `, vor eine leere `>`; eine lange Zeile darfst du
-  innerhalb eines Absatzes umbrechen.
-- Art C: Die Backticks, die eine Anmerkung umschließen, entfallen.
-- Für den Namen eines Dritten steht seine Rolle in eckigen Klammern, etwa
-  `[Kassenwart]`; nur dann steht unter dem Block fest
-  `*Name durch Rolle ersetzt (L03).*`.
-- Ein Wort mit `#` am Zeilen- oder Wortanfang, das nicht in Backticks
-  steht, bekommt `\#` (sonst macht Obsidian einen Tag daraus).
-- Ein `[[Link]]` ohne Ziel im Wiki wird reiner Text (`Link`).
-- Eine `# Überschrift` wird `**Überschrift**`.
-
-Sonst änderst du weder Wortlaut noch Reihenfolge noch Backticks. Unter
-einem `[!ich]`-Block deutest du die Person nicht um: Sagt sie etwas anderes
-als die Quelle, steht die Abweichung so da, wie sie sie sagt.
-
-**Ohne Rohdatei:** Was die Person im Gespräch für eine Seite sagt, übernimmst
-du genau so, darunter `*im Gespräch am JJJJ-MM-TT*`; Text aus
-`EINRICHTUNG.md` kopierst du aus dieser Datei, darunter
-`*aus dem Steckbrief am JJJJ-MM-TT*`. Die erste Wiki-Seite damit gilt als
-Rohfassung, weitere Kopien kommen von dort, samt Zeile; die Prüfung gleicht
-nicht ab.
-
-Backticks in einer Rohdatei markieren die Stimme der Person, je nach Art der
-Quelle (`agent/ablaeufe/aufnehmen.md` § 1):
-
-- **Art B, eigene Notiz:** Der ganze Wortlaut kommt in *einen* `[!ich]`-Block,
-  alle Zeilen samt Datumszeile, Leerzeilen und Listenpunkte wie in der
-  Rohdatei. Backticks sind hier Betonungen und bleiben.
-- **Art C, fremde Quelle mit Anmerkungen:** Jede Stelle in Backticks ist eine
-  Anmerkung und wird ein eigener `[!ich]`-Block neben ihrer Aussage; der
-  Text dazwischen bleibt wörtlich.
-
-**Aufgaben der Person:** Was sie sich in einer Rohdatei vormerkt (etwa
-`#später` und Aufgabe), bleibt im `[!ich]`-Block. Du erledigst es nicht
-ungefragt; es ist weder offene Frage noch Lücke, die Übergabe führt es als
-„Von dir vorgemerkt“ (`agent/ablaeufe/feierabend.md` § 1).
+- **Kopieren (immer exakt):** Jeden `[!ich]`-Block direkt aus der Rohdatei in
+  `quellen/` holen — bevorzugt mit
+  `node agent/werkzeug/pruefen.js insert-ich <quelldatei> [--lines A-B | --match "..."]`
+  (und mit `verify-ich <wikiseite>` prüfen), nie aus dem Gedächtnis oder von
+  einer anderen Wiki-Seite, nie aus `quellen/bestand/`. Steht der Block nicht
+  auf der Quell-/Notizseite selbst, diese dort verlinken.
+- **Arten:** **Art B** (eigene Notiz): ganzer Wortlaut in *einem* `[!ich]`-Block
+  samt Datumszeile, Leerzeilen und Listen; Backticks bleiben Betonung.
+  **Art C** (fremde Quelle mit Anmerkungen in Backticks): jede Backtick-Stelle
+  wird eigener `[!ich]`-Block neben ihrer Aussage, ohne umschließende Backticks.
+- **Einzig erlaubte Abweichungen:** `> ` vor jede Zeile (`>` vor Leerzeilen),
+  lange Zeile innerhalb eines Absatzes umbrechen; Art C ohne umschließende
+  Backticks; Dritten-Name als `[Rolle]` mit genau der Zeile
+  `*Name durch Rolle ersetzt (L03).*` darunter; freies `#Wort` → `\#Wort`;
+  toter `[[Link]]` → `Link`; `# Überschrift` → `**Überschrift**`. Sonst nichts
+  ändern und unter dem Block nie umdeuten.
+- **Ohne Rohdatei:** Gesprächszitat mit `*im Gespräch am JJJJ-MM-TT*` darunter;
+  Steckbrief-Text aus `EINRICHTUNG.md` mit `*aus dem Steckbrief am JJJJ-MM-TT*`.
+  Erste Wiki-Seite gilt als Rohfassung; weitere Kopien samt Zeile von dort.
+- **Aufgaben der Person (`#später`):** Bleiben im `[!ich]`-Block, nie ungefragt
+  erledigen, weder offene Frage noch Lücke; Übergabe führt sie als
+  `Von dir vorgemerkt:`.
 
 ## Aufbau einer Seite
 
@@ -197,8 +152,7 @@ ungefragt; es ist weder offene Frage noch Lücke, die Übergabe führt es als
 Ein bis drei Sätze: worum es geht und warum es hier steht.
 
 ## Kernaussagen
-- Jede Aussage enthält eine Zahl, einen Befund, einen Mechanismus oder eine
-  Empfehlung, jeweils mit Fundstelle.
+- Aussage mit Zahl, Befund, Mechanismus oder Empfehlung + Fundstelle.
 
 ## Verbindungen
 - [[andere-seite]]: warum sie dazugehört
@@ -210,165 +164,106 @@ Ein bis drei Sätze: worum es geht und warum es hier steht.
 - 2026-09-23: angelegt aus [[quelle-x]]
 ```
 
-Pflichtabschnitte, Meta-Seiten ausgenommen: `## Verlauf` (neue Zeilen ans
-Ende), `## Kernaussagen` außer bei `notiz`, `## Verbindungen`, sobald der
-Bereich eine zweite Seite hat. `## Offene Fragen` darf fehlen, wenn es leer
-wäre.
-
-## Diagramme
-
-Ein Mermaid-Block (```` ```mermaid ````) darf in einer Seite stehen, wenn er
-zeigt, was die Seite im Text belegt: einen Ablauf, eine Zeitachse, eine
-Gliederung. Jeder Knoten ist eine Aussage wie eine Zeile im Text; was nicht
-im Text mit Fundstelle steht, steht auch nicht im Diagramm, und Namen nur, wo
-die Seite sie nennen darf (`L03`). Kein `click`. In einer `notiz` steht es
-unter *Ergänzt vom Agenten*.
-
-## Wann eine Seite fertig ist
-
-Muster: `handbuch/beispiele/` (erfunden, keine Wiki-Seiten). Alle
-zutreffenden Punkte halten:
-
-- Frontmatter und Dateiname nach den Abschnitten oben; es parst in Obsidian ohne roten Block
-- `quellen:` zeigt auf eine existierende Datei in `quellen/archiv/`, `quellen/bestand/` oder in einem Modul
-- mindestens zwei ausgehende Links, je mit Begründung (hat der Bereich erst zwei Seiten, genügt einer, die erste Seite allein braucht keinen; kein Link nur zum Auffüllen), Gegenlinks gesetzt
-- jede Kernaussage an der Fundstelle nachprüfbar: gedruckte Seitenzahl, sonst `PDF-S. n`; Abschnitt; Minute
-- wörtliche Übernahmen in Anführungszeichen oder als `>`-Zitat mit Fundstelle
-- eine schwache Quelle im Text benannt
-- verdichtet ohne Verschiebung: Zahlen mit Einheit und Bezugsgröße wie in der Quelle („je Person“), Vorbehalt und Ausnahme bei der Aussage, an der sie stehen, eine eigene Folgerung als solche gekennzeichnet
-- `updated:` gesetzt, Zeile unter `## Verlauf`, Eintrag in `wiki/log.md`
+- **Pflichtabschnitte** (Meta-Seiten ausgenommen): `## Verlauf` (neue Zeilen
+  ans Ende, `updated:` setzen), `## Kernaussagen` außer bei `notiz`,
+  `## Verbindungen` sobald der Bereich ≥ 2 Seiten hat. `## Offene Fragen`
+  weglassen, wenn leer.
+- **Fundstellen & Verdichtung:** Jede Kernaussage nachprüfbar belegen
+  (gedruckte Seitenzahl, sonst `PDF-S. n`; Abschnitt; Minute); wörtliche
+  Übernahmen in Anführungszeichen oder als `>`-Zitat. Verdichten ohne
+  Verschiebung: Zahlen mit exakter Einheit/Bezugsgröße („je Person“), Vorbehalt
+  und Ausnahme nur bei ihrer Aussage, eigene Folgerungen ausdrücklich als
+  solche kennzeichnen.
+- **Diagramme:** Mermaid (```` ```mermaid ````) erlaubt, wenn es belegten Text
+  abbildet (Ablauf, Zeitachse, Gliederung). Nur belegte Knoten, `L03` beachten,
+  kein `click`; bei `notiz` unter *Ergänzt vom Agenten*.
 
 ## Belegprobe
 
-Pflicht nach jeder Brücke, Themenseite, Ausgabe und Antwort mit Zahl:
+Pflicht nach jeder Brücke, Themenseite, Ausgabe und Antwort mit Zahl/Datum:
 
-1. Jede Zahl, jeden Namen, jedes Datum, jede Richtung oder Bedingung („von
-   drei auf zwei“, „außer“) siehst du einzeln an der Fundstelle nach:
-   Rohdatei oder Seite öffnen, nicht erinnern.
-2. Was die Probe nicht besteht, fällt oder wird als „Nicht aus dem Wiki:“
-   bzw. allgemeines Wissen gekennzeichnet (dann `sicherheit: niedrig`).
-3. Namen ergänzt du nie: kein Vorname zu „Frau X“.
-4. Wochentage, Fristen und Abstände („in vier Monaten“) rechnet das Prüfwerkzeug:
-   `node agent/werkzeug/pruefen.js tag JJJJ-MM-TT [+n|-n]`, sonst ein
-   anderer Rechenbefehl, nie der Kopf; geht keiner, steht kein Wochentag da.
-5. Log-Zeile `Belegprobe: n Angaben, m geändert`; ohne Log-Eintrag nennst
-   du die Zahlen im Chat.
+1. Jede Zahl, jeden Namen, jedes Datum, jede Richtung oder Bedingung einzeln an
+   der Fundstelle nachsehen (öffnen, nicht erinnern).
+2. Unbelegtes entfernen oder als „Nicht aus dem Wiki:“ / allgemeines Wissen
+   kennzeichnen (`sicherheit: niedrig`). Namen nie ergänzen (kein Vorname zu
+   „Frau X“).
+3. Wochentage, Fristen und Abstände per
+   `node agent/werkzeug/pruefen.js tag JJJJ-MM-TT [+n|-n]` rechnen (sonst
+   Rechenbefehl, nie im Kopf; geht keiner, keinen Wochentag schreiben).
+4. Log-Zeile `Belegprobe: n Angaben, m geändert` (ohne Log im Chat nennen).
 
-## Befunde mit Verfallsdatum
+## Befunde mit Verfallsdatum & Ausgaben
 
-Eine Analyse zu einem bestimmten Stand (Vergleich, Marktlage, Prüfbericht,
-auch aus einem Modul-Ablauf) ist eine `meta`-Seite mit `verfaellt:`, die du
-nicht fortschreibst; was dauerhaft gilt, wandert auf eine Themenseite.
+- **Befunde:** Eine standbezogene Analyse (Vergleich, Prüfbericht,
+  Modul-Befund) ist eine `meta`-Seite mit `verfaellt:` und wird nicht
+  fortgeschrieben; Dauerhaftes wandert auf eine Themenseite.
+- **Ausgaben (`ausgaben/`):** Keine Wiki-Seite (kein Typ, kein Gegenlink, nie
+  in `quellen:`, Links zählen bei Prüfungen nicht). Dateiname nach
+  *Dateinamen und Links*. Frontmatter: `title`, `created`, `zielperson`,
+  `zweck`, `stimme: agent`. HTML-Berichte (`ansicht-bauen.md` § 2.5): `<title>`,
+  `<meta name="created|zielperson|zweck">`, Abschnitt *Belege*, `L05`-Zeile,
+  Log `ansicht`. Soll eine Ausgabe Quelle werden, darauf hinweisen, dass sie
+  Wiki-Inhalt wiederholt; nur neue Ergänzungen der Person als `notiz` aufnehmen.
 
-## Ausgaben
+## Meta- und Protokolldateien
 
-Ein Text in `ausgaben/` (`agent/ablaeufe/schreiben.md`) ist keine Wiki-Seite:
-kein Typ, kein Gegenlink, nie in `quellen:`, seine Links zählen bei keiner
-Prüfung. Der Name folgt *Dateinamen und Links*. Frontmatter: `title`,
-`created`, `zielperson` (wer liest), `zweck` (was danach geschehen soll),
-`stimme: agent`. Soll eine Ausgabe Quelle werden, sagst du, dass sie
-Wiki-Inhalt wiederholt; nur eigene Ergänzungen der Person darin nimmst du
-wie eine Notiz auf.
+### Index: `wiki/index.md`
 
-Ein Bericht als HTML (`agent/ablaeufe/ansicht-bauen.md` § 2.5) trägt
-dieselben Angaben als `<title>` und `<meta name="created|zielperson|zweck">`,
-die Belege in einem Abschnitt *Belege* am Ende und die Sicherheitszeile nach
-`L05`; den Kern nur, wenn er beim Öffnen liest. Log: `ansicht`.
-
-## Bestand: `wiki/meta/bestand.md`
-
-Eine `meta`-Seite ohne `verfaellt:`, die du fortschreibst
-(`agent/ablaeufe/uebernehmen.md`). Oben der Zähler, dann je Datei eine Zeile, der
-Pfad ab `quellen/bestand/` in Backticks, nicht als Link:
-
-```markdown
-Bestand: 12 von 38 erschlossen · 3 ausgelassen · 2 zurückgestellt · 4 nicht lesbar · 17 offen
-Tote Links im Bestand: 7
-
-| Datei | Art | Thema | Status | Seite |
-|---|---|---|---|---|
-| `Notizen/wortschatzkiste.md` | Notiz | Spiel mit Alltagsgegenständen | erschlossen | [[wortschatz-spiel]] |
-| `Team/Protokolle/` · ohne Namensteil | Notiz | Protokoll | zurückgestellt: Personendaten · bleibt liegen, 2026-09-26 | |
-```
-
-Status: `offen`, `erschlossen`, `ausgelassen`, `zurückgestellt: Personendaten`,
-`nicht lesbar: <Endung>`; eine Entscheidung der Person steht mit Datum dahinter.
-
-## Protokoll: `wiki/log.md`
-
-Einträge **nur anhängen**, mit einem Befehl, der ans Dateiende schreibt
-(`cat >>` o. ä.; sonst `agent/regeln/PROGRAMME.md`), nie per Textersetzung mitten in
-der Datei, auch bei einem
-Datum vor dem letzten Eintrag (`AGENTS.md` → *Sitzungsbeginn*). Ältere
-Einträge schreibst du nie um; im eigenen Eintrag derselben Sitzung darfst du
-einen Fehler berichtigen. Ein Eintrag je Vorgang, Kopfzeile
-`## [JJJJ-MM-TT] vorgang | Titel`, der Titel ist Pflicht:
-
-```markdown
-## [2026-09-23] aufnehmen | Artikel über verteiltes Wiederholen
-Neu: quelle-artikel-wiederholen.md, spaced-repetition.md
-Geändert: lernkurven.md, gedaechtnis.md
-Offen: Frist 2026-10-15: Anmeldeschluss Lernkurs (Randspalte) · [[quelle-artikel-wiederholen]]
-Belegprobe: 6 Angaben, 1 geändert
-```
-
-Vorgänge: `aufnehmen`, `frage`, `pruefen`, `verknuepfen`
-(`agent/ablaeufe/zusammenhaenge.md`), `sitzung` (`agent/ablaeufe/feierabend.md`),
-`entscheidung` (`agent/ablaeufe/aufnehmen.md` § 7), `ausgabe`
-(`agent/ablaeufe/schreiben.md`), `bestand` (`agent/ablaeufe/uebernehmen.md`),
-`einrichtung` (`agent/ablaeufe/einrichten.md`), `ansicht`
-(`agent/ablaeufe/ansicht-bauen.md`), `aktualisierung`
-(`agent/ablaeufe/aktualisieren.md`). Statt des Vorgangs gilt auch der Name
-seines Ablaufs (`fragen`, `zusammenhaenge`, `uebernehmen`, `einrichten`,
-`aktualisieren`); andere gibt es nicht.
-
-`Offen:` steht nur für eine Frist, eine von der Person vorgemerkte Aufgabe
-oder eine Brückenidee, auch mehrfach; `agent/ablaeufe/feierabend.md` übernimmt
-sie in die Übergabe. Lücken nicht als `Offen:`.
-
-## Index: `wiki/index.md`
-
-Unter *Bereiche* die Themenbereiche, nicht jede Seite: je Bereich ein Satz
-und der Einstieg, darunter eine Zeile mit `Tempo:` (wie schnell sich das
-Thema ändert: `langsam`, `mittel`, `schnell`) und `Auch:` (andere Wörter
-dafür):
+Unter *Bereiche* je Themenbereich ein Satz, Einstieg (`begriff`-Seite mit den
+meisten eingehenden Links, sonst erste Seite, sonst „noch keine Seite“),
+`Tempo:` (`langsam`, `mittel`, `schnell`) und `Auch:` (Synonyme):
 
 ```markdown
 - **lernen** · Wie Lernen gelingt und hält. Einstieg: [[spaced-repetition]]
   Tempo: langsam · Auch: pauken, wiederholen, merken
 ```
 
-Einstieg ist die `begriff`-Seite mit den meisten eingehenden Links, ohne
-eine die erste Seite des Bereichs, ohne Seite „noch keine Seite“; die
-Prüfung bestimmt ihn neu. Danach folgen, sobald es sie gibt,
-`wiki/bruecken/` (Einstieg: die Brücke mit den meisten eingehenden Links)
-und `wiki/muster/`.
+Danach `wiki/bruecken/` (Einstieg: meistverlinkte Brücke) und `wiki/muster/`.
 
-## Leitfragen: `wiki/meta/leitfragen.md`
+### Protokoll: `wiki/log.md`
 
-Was das Wiki einmal beantworten soll, in den Worten der Person
-(`agent/ablaeufe/einrichten.md`): Ziele, keine Lücken. Eine Zeile je Frage,
-der Wortlaut unverändert:
+**Nur anhängen** (`cat >> wiki/log.md <<'EOF'`, nie mitten in der Datei
+ersetzen, auch nicht bei rückdatiertem Eintrag). Ältere Einträge unverändert
+lassen; eigenen Eintrag derselben Sitzung darfst du berichtigen. Bei großen
+Logs nur den Teil nach dem letzten `sitzung`- bzw. `pruefen`-Eintrag lesen
+(`tail`). Kopfzeile Pflicht: `## [JJJJ-MM-TT] vorgang | Titel`.
 
 ```markdown
-## Offen
-- Wie fördere ich Leseanfänger mit wenig Zeit? · Bereich: lesen · aus dem Steckbrief · seit 2026-11-18 · dazu: [[lautlesen-tandem]]
-
-## Beantwortet
-- Wie fördere ich …? · Bereich: lesen · aus dem Steckbrief · seit 2026-11-18 · beantwortet 2026-12-02 → [[lautlesen-tandem]]
+## [2026-09-23] aufnehmen | Artikel über verteiltes Wiederholen
+Neu: quelle-artikel-wiederholen.md, spaced-repetition.md
+Geändert: lernkurven.md, gedaechtnis.md
+Offen: Frist 2026-10-15: Anmeldeschluss Lernkurs · [[quelle-artikel-wiederholen]]
+Belegprobe: 6 Angaben, 1 geändert
 ```
 
-„Beantwortet“ schlägst du nur vor, die Person bestätigt:
+Zulässige Vorgänge (oder Name des Ablaufs): `aufnehmen`, `frage`/`fragen`,
+`pruefen`, `verknuepfen`/`zusammenhaenge`, `sitzung`, `entscheidung`, `ausgabe`,
+`bestand`/`uebernehmen`, `einrichtung`/`einrichten`, `ansicht`,
+`aktualisierung`/`aktualisieren`.
+`Offen:` nur für Frist, vorgemerkte Aufgabe oder Brückenidee (nicht für Lücken);
+`feierabend.md` übernimmt sie in die Übergabe.
 
-1. Beantworten die Kernaussagen einer `quelle`-, `begriff`- oder
-   `bruecke`-Seite mit `sicherheit:` `mittel` oder `hoch` die Frage (eine
-   `notiz` allein genügt nicht), bekommt die Zeile unter *Offen* den Zusatz
-   ` · dazu: [[seite]]`.
-2. Du fragst im Chat in einem Satz; die Übergabe bekommt eine Zeile
-   `Rückfrage:` (`agent/ablaeufe/feierabend.md` § 1).
-3. Erst nach ihrem Ja verschiebst du die Zeile nach *Beantwortet*.
+### Lücken, Widersprüche, Bestand, Leitfragen
 
-Wird die tragende Seite `strittig`, `veraltet` oder `ersetzt` und trägt
-keine andere, kommt die Zeile zurück nach *Offen*, mit
-`wieder offen JJJJ-MM-TT`. Neue Leitfragen trägt nur die Person ein oder
-`einrichten`; eine Frage aus dem Gespräch kommt hinzu, wenn sie es will.
+- **`wiki/meta/luecken.md`** (unter `## Offen` / `## Geschlossen`):
+  `- Frage? · aufgefallen an [[seite]] · braucht: Art der Quelle · seit JJJJ-MM-TT`
+- **`wiki/meta/widersprueche.md`** (unter `## Offen` / `## Entschieden`):
+  `- [[seite-a]] ↔ [[seite-b]]: worin · beide Aussagen auf [[seite-c]] · seit JJJJ-MM-TT · offen`
+  (bei Moduldatei: `module/<modulname>/<datei>` statt `[[seite-b]]`).
+- **`wiki/meta/bestand.md`** (`meta` ohne `verfaellt:`, fortgeschrieben):
+  Zählerzeile + `Tote Links im Bestand: n` + Tabelle `| Datei | Art | Thema | Status | Seite |`
+  (Pfad ab `quellen/bestand/` in Backticks; bei Personendaten-Dateinamen nur
+  `Ordner/ · ohne Namensteil`). Status: `offen`, `erschlossen`, `ausgelassen`,
+  `zurückgestellt: Personendaten`, `nicht lesbar: <Endung>` (+ Entscheidung mit
+  Datum).
+- **`wiki/meta/leitfragen.md`** (Ziele der Person, Wortlaut unverändert):
+  Unter `## Offen`: `- Frage? · Bereich: <x> · aus dem Steckbrief · seit JJJJ-MM-TT`
+  (+ ` · dazu: [[seite]]`, sobald eine `quelle`/`begriff`/`bruecke` mit
+  `sicherheit: mittel|hoch` sie beantwortet → im Chat + `Rückfrage:` in
+  Übergabe vorschlagen; erst nach Ja nach `## Beantwortet` mit
+  `beantwortet JJJJ-MM-TT → [[seite]]`). Fällt die tragende Seite auf
+  `strittig`/`veraltet`/`ersetzt`, zurück nach `## Offen` mit
+  `wieder offen JJJJ-MM-TT`.
+- **Übergabe & Korrekturen:** `eigen/gedaechtnis/UEBERGABE.md`
+  (`feierabend.md` § 1) und `eigen/gedaechtnis/KORREKTUREN.md`
+  (`- [Datum] schluessel · was passiert ist · was richtig gewesen wäre`).
