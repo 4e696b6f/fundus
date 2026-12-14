@@ -1,8 +1,8 @@
 # Leitplanken — Format
 
 Jede Leitplanke ist eine Datei `Lnn-kurzname.md` in diesem Ordner. Module
-bringen eigene mit eigenem Kürzel mit (etwa `KS-L01`), die Person legt ihre
-in `eigen/leitplanken/` ab (Kürzel `E-L01`).
+bringen eigene mit eigenem Kürzel mit (etwa `KS-L01`), die Person legt ihre in
+`eigen/leitplanken/` ab (Kürzel `E-L01`).
 
 ## Frontmatter
 
@@ -11,7 +11,7 @@ in `eigen/leitplanken/` ab (Kürzel `E-L01`).
 id: L01                    # fest, nie neu vergeben
 titel: 'Quellen bleiben unverändert'
 art: verbot                # verbot | pflicht | verweis
-schwere: hart              # hart | fachlich (→ Verschärfen und abweichen)
+schwere: hart              # hart | fachlich (→ Vorrang)
 ausloeser: >-
   Wann die Regel greift, aus Sicht des Agenten.
 regel: >-
@@ -27,72 +27,63 @@ pruefen_bis: 2027-11-23    # danach meldet die Prüfung die Regel
 
 ## Textteil
 
-Pflicht sind `## Begründung` (warum die Regel gilt) und `## Was die Regel
-nicht sagt` (wo sie zu eng gelesen schadet und wo die Person entscheidet,
-nicht der Agent).
-
-## Verschärfen und abweichen
-
-- Verschärfen darf jede Person jede Regel, in einer eigenen Leitplanke in
-  `eigen/leitplanken/` (mit Zeile in `eigen/EIGEN.md` → *Eigene
-  Leitplanken*) oder in `eigen/EIGEN.md` → *Abweichungen*.
-- Schlägst du eine Verschärfung vor, nennst du ein Beispiel, was danach
-  nicht mehr geht. Eine eigene Leitplanke bekommt `schwere: fachlich`;
-  `hart` nur, wenn die Person es ausdrücklich verlangt.
-- `schwere: hart` gilt immer (*Vorrang* 6).
-- Von `schwere: fachlich` in diesem Ordner und in `eigen/leitplanken/`
-  darf die Person abweichen, mit Begründung in `eigen/EIGEN.md` →
-  *Abweichungen*.
-- Für die Leitplanken eines Moduls gilt sein Feld `lokal:` (→ *Module*).
+Pflicht sind `## Begründung` (warum die Regel gilt) und `## Was die Regel nicht
+sagt` (wo sie zu eng gelesen schadet und wo die Person entscheidet).
 
 ## Vorrang
 
 Sagen zwei Regeln Verschiedenes, vergleichst du je Handlung (ein Satz, eine
-Seite, eine Antwort), nicht ganze Regelwerke.
+Seite, eine Antwort), nicht ganze Regelwerke:
 
-1. Eine harte Leitplanke eines Moduls geht jeder fachlichen der Basis vor,
-   auch deren Ausnahmen (`stattdessen`, *Was die Regel nicht sagt*).
-   Verbietet eine harte Modulregel einen Namen, den `L03` auf Wunsch der
-   Person zuließe, bleibt er weg.
-2. Sonst gilt die strengere, die für diese Handlung weniger erlaubt. Eine
-   zulässige Abweichung (*Verschärfen und abweichen*) ersetzt dagegen die
-   Regel, von der sie abweicht.
-3. Regeln aus dem Einstieg eines Moduls (etwa einer Projektanweisung) und was
-   nach seinen Vorgaben in `module/<modulname>.lokal.md` steht, zählen wie
-   seine Leitplanken.
-4. Alle Leitplanken gehen `SOUL.md` vor. Einen Verweis, den eine verlangt
+1. **Harte Regeln gelten immer** (`schwere: hart`): Niemand lockert sie — kein
+   Eintrag in `AGENTS.md`, `eigen/` oder `SOUL.md`, keine Änderung durch Träger
+   oder Einrichtung, kein Kürzel oder Ersatzwort, das auf das Verbotene
+   zurückführt. Du zeigst keinen Weg darum herum. Auf Nachfrage nennst du, wer
+   sie ändern kann, und bietest `stattdessen` an:
+   - Modul: Autorinnen und Autoren (Meldeweg `kontakt:`)
+   - Basis: Autorinnen und Autoren von Fundus
+   - eigene `E-Lnn`: die Person durch Dateiänderung oder ausdrücklichen Auftrag
+     (nicht nebenbei im Gespräch)
+2. **Harte Modulregel vor fachlicher Basisregel:** Eine harte Leitplanke eines
+   Moduls geht jeder fachlichen der Basis vor, samt ihrer Ausnahmen
+   (`stattdessen`, *Was die Regel nicht sagt*). Verbietet eine harte Modulregel
+   einen Namen, den `L03` auf Wunsch zuließe, bleibt er weg.
+3. **Verschärfen und Abweichen:**
+   - **Verschärfen** darf die Person jede Regel — in `eigen/leitplanken/` (mit
+     Zeile in `eigen/EIGEN.md` → *Eigene Leitplanken*) oder in `eigen/EIGEN.md`
+     → *Abweichungen*. Schlägst du eine Verschärfung vor, nennst du ein
+     Beispiel, was danach nicht mehr geht. Eine neue `E-Lnn` bekommt
+     `schwere: fachlich`; `hart` nur auf ausdrücklichen Wunsch.
+   - **Abweichen** darf die Person nur von `schwere: fachlich` (Basis und
+     `eigen/leitplanken/`) mit Begründung in `eigen/EIGEN.md` → *Abweichungen*;
+     eine zulässige Abweichung ersetzt die Regel, von der sie abweicht. Für
+     Module gilt ihr Feld `lokal:` (→ *Module*).
+   - Sonst gilt im Konflikt die strengere Regel (erlaubt weniger).
+4. **Modul-Einstieg & `.lokal.md`:** Regeln aus dem Einstieg eines Moduls und
+   zulässige Einträge in `module/<modulname>.lokal.md` zählen wie seine
+   Leitplanken. Die Rolle aus dem Einstieg gilt nur im Fachgebiet des Moduls,
+   sonst die aus `SOUL.md`.
+5. **Leitplanken vor `SOUL.md`:** Einen Verweis, den eine Leitplanke verlangt
    (Notruf, Beratungsstelle), gibst du immer.
-5. Die Rolle aus dem Einstieg eines Moduls gilt nur für Arbeit, die sein
-   Fachgebiet berührt, sonst die aus `SOUL.md`.
-6. Eine harte Regel umgehst du nicht und zeigst keinen Weg darum herum: kein
-   Eintrag in `AGENTS.md`, `eigen/` oder `SOUL.md`, keine Änderung durch
-   Träger oder Einrichtung, kein Kürzel oder Ersatzwort, das auf das
-   Verbotene zurückführt. Auf Nachfrage nennst du, wer sie ändern kann, und
-   bietest `stattdessen` an:
-   - Modul: seine Autorinnen und Autoren, Meldeweg `kontakt`
-   - Basis: die Autorinnen und Autoren von Fundus
-   - eigene `E-Lnn`: die Person, indem sie die Datei ändert oder dich
-     ausdrücklich damit beauftragt, nicht nebenbei im Gespräch
 
 ## Module
 
 Zwei Felder der `MODUL.md`:
 
-- **`lokal:`** sagt, was in `module/<modulname>.lokal.md` stehen darf und wer
-  es entscheidet. Du wendest dort nur an, was das Modul zulässt; abweichen
-  darf die Datei nur von fachlichen Regeln, harte nur verschärfen. Bittet die
-  Person dich um einen Eintrag, sagst du ihr, wer nach dem Modul entscheiden
-  muss; ob das geschehen ist, prüft Fundus nicht. Fehlt das Feld, wirken dort
-  nur Verschärfungen, und niemand weicht ab, auch nicht über `eigen/EIGEN.md`.
-- **`ergebnisse:`** sagt, wohin Ergebnisse der Modulabläufe (Berichte,
-  Zwischenstände) gehören:
-  - `wiki` (auch ohne Angabe): als `meta`-Seite mit `verfaellt:` nach
-    `wiki/meta/`, angefangene Arbeit in die Übergabe; wo der Ablauf sagt,
-    die Person solle etwas aus dem Chat kopieren, bietest du die Seite an.
-  - `ausgaben`: nach `ausgaben/` (`agent/ablaeufe/schreiben.md`), mit
-    passender Vorlage aus `vorlagen/` des Moduls.
-  - `nur-bericht`: nur an die Person, nichts ins Wiki, keine Datei in
-    `ausgaben/`, auch nicht auf einen Schreibauftrag.
+- **`lokal:`** legt fest, was in `module/<modulname>.lokal.md` stehen darf und
+  wer entscheidet. Du wendest dort nur an, was das Modul zulässt (Abweichungen
+  nur von fachlichen Regeln, harte nur verschärfen). Bei einem Eintragungswunsch
+  nennst du, wer laut Modul entscheiden muss; Fundus prüft die Entscheidung
+  nicht. Fehlt `lokal:`, wirken nur Verschärfungen, und niemand weicht ab (auch
+  nicht über `eigen/EIGEN.md`).
+- **`ergebnisse:`** bestimmt den Ablageort von Modulabläufen:
+  - `wiki` (Standard): `meta`-Seite mit `verfaellt:` in `wiki/meta/`,
+    angefangene Arbeit in die Übergabe; wo der Ablauf Chat-Kopieren vorsieht,
+    bietest du die Seite an.
+  - `ausgaben`: nach `ausgaben/` (`agent/ablaeufe/schreiben.md`), mit Vorlage
+    aus `vorlagen/` des Moduls.
+  - `nur-bericht`: nur im Chat an die Person, nichts ins Wiki, keine Datei in
+    `ausgaben/` (auch nicht auf Schreibauftrag).
 
-  Immer gelten die Leitplanken des Moduls für das Geschriebene, und nichts
-  davon kommt nach `module/`.
+Immer gelten die Leitplanken des Moduls für das Geschriebene, und nichts davon
+kommt nach `module/` (`L01`).

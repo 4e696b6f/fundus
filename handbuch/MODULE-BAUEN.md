@@ -1,37 +1,37 @@
 # Ein Modul bauen
 
-> Auch dieser Text ist mit Hilfe einer KI geschrieben, mehr dazu im
-> KI-Hinweis der [README](../README.md).
-
-Für Leute, die ein Fachmodul für Fundus schreiben. Wie man ein Modul
-einhängt, steht in [MODULE.md](MODULE.md). Diese Datei liegt nur im
-Repository, nicht im ZIP-Download (`.gitattributes`).
+Diese Anleitung richtet sich an alle, die ein eigenes Fachmodul für Fundus
+schreiben möchten. Wie man ein Modul einhängt, steht in [MODULE.md](MODULE.md).
+Diese Datei liegt nur im Repository, nicht im ZIP-Download (`.gitattributes`).
 
 ## Der Modulvertrag
 
-Ein Modul hält sich an diese Regeln, damit Module nebeneinander funktionieren
-und auch ohne Fundus nutzbar sind.
+Damit Module sauber nebeneinander laufen und auch ohne Fundus nutzbar bleiben,
+hält sich jedes Modul an folgende Regeln:
 
-1. **Läuft auch allein.** Eine eigene Einstiegsdatei führt Menschen, die
-   kein Fundus-Wiki haben.
-2. **`MODUL.md` im Wurzelordner** mit dem Frontmatter unten (dem Kopf
-   zwischen den `---`-Zeilen). Daraus liest der Agent, was er wann lädt.
+1. **Läuft auch allein.** Eine eigene Einstiegsdatei führt Menschen, die kein
+   Fundus-Wiki nutzen.
+2. **`MODUL.md` im Wurzelordner** mit dem YAML-Frontmatter unten. Daraus liest
+   der Agent, was er wann lädt.
 3. **Leitplanken im Fundus-Format** (`agent/leitplanken/FORMAT.md`) mit eigenem
-   Präfix wie `KS-L01`, damit keine Nummern kollidieren.
-4. **Verfall sichtbar.** Was an einem Datum veraltet, trägt `pruefen_bis:`,
-   in `MODUL.md` das früheste im Modul. Ein Datum nur im Fließtext findet die
-   Prüfung nicht.
-5. **Version und Änderungsprotokoll.** `CHANGELOG.md` sagt je Version, ob
-   man sofort, vor der nächsten Nutzung oder gar nicht neu laden muss.
-6. **Lizenz geklärt** in `MODUL.md` und `LICENSE`, Fremdtexte gekennzeichnet oder weggelassen.
-   Sie darf von Fundus abweichen, etwa [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
-7. **Einstieg für den Agenten** hinter `einstieg:`. Richtet er sich auch an
-   Menschen, markiert er den Teil, der als Anweisung gilt. Regeln darin zählen
-   wie Leitplanken des Moduls (`agent/leitplanken/FORMAT.md` → *Vorrang*).
-8. **Einstellungen vor Ort geregelt** über `lokal:`. Ohne Fundus nennt das
-   Modul das Gegenstück, etwa ein Feld in einer Projektanweisung.
-9. **Nur Modulinhalt ausliefern**, ohne Arbeitsstände und eigenes
-   `.obsidian/` (bei `git` per `export-ignore`). Was trotzdem mitkommt, steht in `MODUL.md` unter *Nicht laden*.
+   Präfix wie `KS-L01`, damit keine IDs kollidieren.
+4. **Verfall sichtbar machen.** Zeitkritische Inhalte tragen `pruefen_bis:`, in
+   `MODUL.md` steht das früheste Datum des gesamten Moduls. Daten nur im
+   Fließtext erkennt die Prüfung nicht.
+5. **Version und Änderungsprotokoll.** `CHANGELOG.md` nennt je Version, ob ein
+   Update sofort, vor der nächsten Nutzung oder optional nötig ist.
+6. **Lizenz geklärt** in `MODUL.md` und `LICENSE`, Fremdtexte gekennzeichnet
+   oder weggelassen. Eine andere Lizenz als bei Fundus ist möglich, etwa
+   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
+7. **Einstieg für den Agenten** über `einstieg:`. Richtet sich die Datei auch an
+   Menschen, markiert sie klar, welcher Teil als Anweisung gilt. Regeln dort
+   zählen wie Modul-Leitplanken (`agent/leitplanken/FORMAT.md` → *Vorrang*).
+8. **Lokale Anpassungen regeln** über `lokal:`. Für die Nutzung ohne Fundus
+   nennt das Modul das passende Gegenstück (etwa ein Feld in einer
+   Projektanweisung).
+9. **Nur Modulinhalt ausliefern**, ohne Arbeitsstände und eigenes `.obsidian/`
+   (bei `git` per `export-ignore`). Was dennoch mitkommt, steht in `MODUL.md`
+   unter *Nicht laden*.
 
 ## `MODUL.md`
 
@@ -40,7 +40,7 @@ und auch ohne Fundus nutzbar sind.
 modul: kinderschutz                 # zugleich Ordnername unter module/
 titel: 'Kinderschutz in Einrichtungen'
 version: 0.3.0
-fundus: '0.1'                       # erprobt mit dieser Fundus-Version
+fundus: '0.7'                       # erprobt mit dieser Fundus-Version
 sprache: de
 lizenz: CC-BY-SA-4.0
 einstieg: START.md
@@ -62,24 +62,23 @@ ergebnisse: wiki                    # wiki | ausgaben | nur-bericht, ohne Angabe
 
 # Kinderschutz in Einrichtungen
 
-Zwei bis fünf Sätze: wofür das Modul da ist, für wen, und wo seine Grenze
-liegt.
+Kurzbeschreibung (2–5 Sätze): wofür das Modul gedacht ist, für wen es gilt und
+wo seine Grenzen liegen.
 ```
 
-Unter dem Frontmatter steht, was das Modul kann und was nicht. `lokal:` sagt
-in einem Satz, was in der `.lokal.md` stehen darf und wer entscheidet; fehlt
-es, darf die Datei nur verschärfen. `ergebnisse:` sagt, ob der Agent
-die Ergebnisse der Modulabläufe im Wiki ablegt (`wiki`), als Datei in
-`ausgaben/` der Person (`ausgaben`) oder nur der Person berichtet
-(`nur-bericht`, dann auch kein Text in `ausgaben/`). Vorlagen für solche
-Dateien, etwa einen Bericht oder Brief, legt das Modul in `vorlagen/`. Wie
-der Agent beide Felder anwendet, steht in `agent/leitplanken/FORMAT.md` →
-*Module*.
+Unter dem Frontmatter steht, was das Modul abdeckt und was nicht. `lokal:`
+legt in einem Satz fest, was in `<modulname>.lokal.md` stehen darf und wer
+darüber entscheidet; fehlt das Feld, darf die Datei Regeln nur verschärfen.
+`ergebnisse:` bestimmt, wohin der Agent Ergebnisse aus Modulabläufen schreibt:
+ins Wiki (`wiki`), in `ausgaben/` (`ausgaben`) oder nur direkt in die Antwort
+(`nur-bericht`, ohne Datei in `ausgaben/`). Vorlagen für Berichte oder Briefe
+liegen in `vorlagen/` im Modul. Wie der Agent beide Felder anwendet, steht in
+`agent/leitplanken/FORMAT.md` → *Module*.
 
 ## Wo anfangen
 
-Nimm ein Gebiet, in dem du dich auskennst und in dem ein Agent ohne
-Anleitung Fehler machen würde. Fang mit den Leitplanken an: Was darf der
-Agent in diesem Gebiet nie, und was bietet er stattdessen an? Dann die
-Abläufe, die Menschen in dem Gebiet tatsächlich brauchen. Fachwissen erst
-danach, und nur mit Fundstelle.
+Wähle ein Fachgebiet, in dem du dich gut auskennst und in dem ein Agent ohne
+Führung typische Fehler machen würde. Beginne mit den Leitplanken (was absolut
+tabu ist und was der Agent stattdessen anbietet), ergänze danach die konkreten
+Abläufe aus der Praxis und erst zum Schluss das Fachwissen — immer mit
+Fundstelle.

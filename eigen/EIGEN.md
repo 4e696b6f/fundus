@@ -12,8 +12,7 @@ Sitzung Lesezeit.
 
 Von einer fachlichen Leitplanke (`schwere: fachlich`) darfst du abweichen,
 mit Begründung, eine Zeile je Abweichung. Harte Leitplanken lassen sich hier
-nur verschärfen (`agent/leitplanken/FORMAT.md` → *Verschärfen und
-abweichen*).
+nur verschärfen (`agent/leitplanken/FORMAT.md` → *Vorrang*).
 
 ```
 - L03 · was abweicht · warum · seit JJJJ-MM-TT

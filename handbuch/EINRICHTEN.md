@@ -1,112 +1,104 @@
 # Einrichten
 
-> Auch diese Anleitung ist mit Hilfe einer KI geschrieben, mehr dazu im
-> KI-Hinweis der [README](../README.md).
-
-In einer halben Stunde, plus Installationszeit, kommst du bis zur ersten
-aufgenommenen Quelle. Programmieren musst du nicht: Du installierst zwei
-Programme und sprichst dann mit dem Agenten wie in einem Chat. Ob du dafür
-ein Terminal brauchst, hängt vom Programm ab, das du wählst.
+Diese Anleitung führt dich ohne Programmierkenntnisse bis zur ersten
+verarbeiteten Quelle. Rechne mit etwa einer halben Stunde plus
+Installationszeit: Du richtest zwei Programme ein und sprichst danach mit dem
+Agenten wie in einem Chat. Ob du dafür ein Terminal brauchst, hängt vom
+gewählten Programm ab.
 
 ## Was du brauchst
 
 - Einen Mac oder Windows-Rechner mit Internet.
-- [Obsidian](https://obsidian.md), kostenlos und ohne Anmeldung. Es zeigt dir
-  das Wiki an.
-- Ein Agenten-Programm: ein KI-Programm, das in deinem Ordner Dateien liest
-  und schreibt. Welches, wählst du gleich unter *Programm wählen*. Ein
-  Chatfenster im Browser reicht nicht.
-- Wenn du magst, den [Obsidian Web Clipper](https://obsidian.md/clipper), der
-  Webseiten mit einem Klick als Quelle ablegt.
+- [Obsidian](https://obsidian.md) (kostenlos, ohne Anmeldung) zum Lesen und
+  Durchsuchen des Wikis.
+- Ein Agenten-Programm, das Dateien in deinem Ordner lesen und schreiben kann
+  (ein normales Chatfenster im Browser reicht nicht). Welches passt, siehst du
+  im nächsten Abschnitt.
+- Optional: den [Obsidian Web Clipper](https://obsidian.md/clipper), um
+  Webseiten mit einem Klick als Quelle abzulegen.
 
 ## Programm wählen
 
-Fundus ist an kein Programm gebunden. Die Regeln stehen in `AGENTS.md`, einer
-Datei, die viele Agenten-Programme von sich aus lesen; die Befehle liegen für
-jedes der folgenden Programme bereit. Nimm das, für das du schon ein Konto
-hast. Hast du keins und willst kein Terminal, nimm die Claude-App.
+Fundus ist an kein bestimmtes Programm gebunden. Alle Regeln stehen in
+`AGENTS.md`, und die passenden Befehle liegen für die folgenden fünf Programme
+bereit. Nimm das, für das du ohnehin schon ein Konto hast — oder die
+**Claude-App**, wenn du ohne Terminal starten möchtest.
 
 | Programm | Für wen | Konto und Kosten (Art) | Wohin deine Texte gehen | Start |
 |---|---|---|---|---|
-| **Claude-App** mit Claude Code | Einstieg ohne Terminal, empfohlen | bezahltes Claude-Konto ([Pläne](https://claude.com/pricing)) | an Anthropic ([Datennutzung](https://code.claude.com/docs/de/data-usage)) | in der App **Code**, dann den Ordner öffnen |
-| **Codex** | wer ein ChatGPT-Konto hat; Terminal oder ChatGPT-Desktop-App | bezahltes ChatGPT-Konto oder API-Schlüssel mit Abrechnung nach Verbrauch ([Preise](https://learn.chatgpt.com/docs/pricing)) | an OpenAI ([Anmeldung und Datenregeln](https://learn.chatgpt.com/docs/auth)) | `codex` im Ordner |
-| **Gemini CLI** | Terminal; wer einen Gemini-API-Schlüssel oder eine Lizenz über seine Organisation hat | API-Schlüssel oder Lizenz der Organisation; mit privatem Google-Konto seit Juni 2026 nicht mehr ([Hinweis von Google](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals)) | an Google ([Bedingungen und Datenschutz](https://geminicli.com/docs/resources/tos-privacy/)) | `gemini` im Ordner |
-| **pi** | Terminal; eigenes oder lokales Modell | Abo oder API-Schlüssel bei einem Anbieter deiner Wahl, oder ein lokales Modell ([Anleitung](https://docs.pi.dev/latest/quickstart)) | an den Anbieter, den du wählst; bei einem lokalen Modell an ein Programm auf deinem Rechner | `pi` im Ordner |
-| **opencode** | Terminal oder Desktop-App; eigenes oder lokales Modell | Konto oder API-Schlüssel bei einem Anbieter deiner Wahl, oder ein lokales Modell ohne Konto ([Anbieter](https://opencode.ai/docs/providers)) | an den Anbieter, den du wählst; bei einem lokalen Modell an ein Programm auf deinem Rechner | `opencode` im Ordner |
+| **Claude-App** mit Claude Code | Einstieg ohne Terminal, empfohlen | bezahltes Claude-Konto ([Pläne](https://claude.com/pricing)) | an Anthropic ([Datennutzung](https://code.claude.com/docs/de/data-usage)) | in der App **Code**, dann Ordner öffnen |
+| **Codex** | ChatGPT-Konto vorhanden; Terminal oder Desktop-App | bezahltes ChatGPT-Konto oder API-Schlüssel ([Preise](https://learn.chatgpt.com/docs/pricing)) | an OpenAI ([Datenregeln](https://learn.chatgpt.com/docs/auth)) | `codex` im Ordner |
+| **Gemini CLI** | Terminal; API-Schlüssel oder Organisations-Lizenz | API-Schlüssel oder Organisations-Lizenz; private Google-Konten seit Juni 2026 nicht mehr ([Hinweis](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals)) | an Google ([Datenschutz](https://geminicli.com/docs/resources/tos-privacy/)) | `gemini` im Ordner |
+| **pi** | Terminal; eigenes oder lokales Modell | Abo, API-Schlüssel oder lokales Modell ([Quickstart](https://docs.pi.dev/latest/quickstart)) | an den gewählten Anbieter; lokal bleibt auf deinem Rechner | `pi` im Ordner |
+| **opencode** | Terminal oder Desktop-App; eigenes oder lokales Modell | Konto, API-Schlüssel oder lokales Modell ([Anbieter](https://opencode.ai/docs/providers)) | an den gewählten Anbieter; lokal bleibt auf deinem Rechner | `opencode` im Ordner |
 
-Preise nennen wir nicht, sie ändern sich; die Links führen zu den Seiten der
-Hersteller. Wie du das gewählte Programm einrichtest, steht in Schritt 4.
+Aktuelle Preise stehen auf den verlinkten Herstellerseiten. Fundus ist bisher
+mit Claude-Modellen und pi getestet; Codex, Gemini CLI und opencode sind
+vorbereitet, aber noch nicht im Test gelaufen — falls dort etwas hakt, melde es
+gern in den [Issues](https://github.com/4e696b6f/fundus/issues).
 
-Erprobt ist Fundus bisher mit Claude-Modellen, zuletzt mit pi. Codex, Gemini
-CLI und opencode sind vorbereitet, aber noch nicht im Test gelaufen: Hakt
-dort etwas, schreib es in die
-[Issues](https://github.com/4e696b6f/fundus/issues).
-
-Auch ein anderes Programm geht, wenn es `AGENTS.md` liest und in deinem
-Ordner Dateien lesen und schreiben kann. Befehle hat es dann vielleicht
-keine; die Sätze aus dieser Anleitung wirken trotzdem.
+Auch andere Programme funktionieren, solange sie `AGENTS.md` lesen und lokale
+Dateien bearbeiten können; die normalen deutschen Aufträge wirken auch ohne
+Kurzbefehle.
 
 ## Bevor du anfängst: Was wohin geht
 
-Alles, was der Agent liest, geht an den Anbieter deines Programms: welcher
-das ist, steht in der Tabelle oben. Lege nur Quellen ab, die dort hin dürfen,
-und kläre Dienstliches vorher mit deiner Organisation. Was der Anbieter mit
-den Texten tut, etwa wie lange er sie aufbewahrt, hängt von deinem Konto und
-seinen Einstellungen ab; lies dazu die verlinkte Seite. Ein lokales Modell
-läuft auf deinem eigenen Rechner, dann gehen deine Texte an keinen Anbieter
-eines Modells. Lokale Modelle halten sich aber nach unserer Erfahrung
-deutlich schlechter an die Abläufe.
+> **Datenschutz-Regel für alle Schritte:** Alles, was der Agent öffnet — auch
+> Steckbriefe, Notizen und Bestandsdateien —, wird an den Anbieter deines
+> Programms übertragen (siehe Tabelle oben). Lege nur Dateien ab, die dorthin
+> dürfen, und kläre Dienstliches vorher mit deiner Organisation.
+
+Wie lange dein Anbieter Inhalte speichert oder ob er sie zum Training nutzt,
+hängt von deinem Konto und deinen Datenschutzeinstellungen ab (siehe die
+verlinkten Datenschutzseiten oben). Mit einem lokalen Modell (z. B. über pi
+oder opencode) verlassen deine Daten den Rechner nicht — lokale Modelle halten
+sich allerdings nach bisherigen Tests deutlich schlechter an die Abläufe.
 
 ## Schritt 1 · Den Ordner holen
 
 Auf [github.com/4e696b6f/fundus](https://github.com/4e696b6f/fundus) über der
-Dateiliste den grünen Knopf „Code“ drücken, dann „Download ZIP“. Die Datei
-landet in „Downloads“.
+Dateiliste auf „Code“ → „Download ZIP“ klicken. Die Datei landet in
+„Downloads“.
 
-- Mac: Doppelklick auf die ZIP-Datei.
-- Windows: Rechtsklick auf die ZIP-Datei → „Alle extrahieren“.
+- **Mac:** Doppelklick auf die ZIP-Datei (Safari entpackt sie oft automatisch).
+- **Windows:** Rechtsklick auf die ZIP-Datei → „Alle extrahieren“.
 
-Heraus kommt ein Ordner wie `fundus-main`. Verschieb ihn an einen festen
-Platz, etwa nach „Dokumente“, und benenne ihn um, zum Beispiel in `mein-wiki`.
-Nimm einen Namen ohne Leerzeichen. Dieser Ordner ist ab jetzt dein Wiki.
+Verschiebe den entpackten Ordner (etwa `fundus-main`) an einen festen Platz,
+zum Beispiel in „Dokumente“, und benenne ihn um, etwa in `mein-wiki` (ohne
+Leerzeichen). Das ist ab jetzt dein Wiki-Ordner.
 
-Dateien, deren Name mit einem Punkt beginnt (`.gitkeep`, `.gitignore`),
-kannst du ignorieren. Sie halten unter anderem die leeren Ordner, die diese
-Anleitung nennt; löschen musst du sie nicht.
+Versteckte Dateien mit Punkt am Anfang (`.gitkeep`, `.gitignore`) kannst du
+einfach liegen lassen; sie sorgen unter anderem dafür, dass leere Ordner
+erhalten bleiben.
 
 ## Schritt 2 · In Obsidian öffnen
 
-Obsidian installieren und starten. Im Startfenster „Ordner als Vault öffnen“
+Obsidian installieren und starten, im Startfenster „Ordner als Vault öffnen“
 (Open folder as vault) wählen und deinen Wiki-Ordner aussuchen. Links siehst du
 die Dateien, rechts die geöffnete Seite.
 
-Eingestellt ist schon alles. Bilder und PDFs, die du in eine Seite ziehst,
-landen in `quellen/anhaenge/`. Schreibst du selbst eine Seite, holst du mit
-„Vorlage einfügen“ (Insert template) eine Vorlage aus `agent/vorlagen/`. Am Anfang
-brauchst du das nicht.
-
-Für den Web Clipper trägst du in seinen Einstellungen als Ablageort (Note
-location) `quellen/eingang` ein. Dort sucht der Agent nach Neuem.
+Die wichtigsten Einstellungen sind bereits vorkonfiguriert: Bilder und PDFs,
+die du in eine Seite ziehst, landen automatisch in `quellen/anhaenge/`, und
+`agent/` ist in Suche und Graph ausgeblendet. Wenn du den Web Clipper nutzt,
+trage in seinen Einstellungen als Ablageort (*Note location*) `quellen/eingang`
+ein — dort sucht der Agent nach neuen Dateien.
 
 ## Schritt 3 · Den Steckbrief ausfüllen (freiwillig)
 
-Klick in Obsidian links auf `EINRICHTUNG.md`. Unter jeder Frage steht ein
-Beispiel in Schräglage; schreib deine Antwort darunter, Stichworte genügen:
-wofür du das Wiki willst, mit welchen Themen du anfängst, welche Fragen es
-einmal beantworten soll, woran du gerade arbeitest, welchen Quellen du traust
-und wie der Agent dich ansprechen soll. Zehn Minuten reichen.
+Öffne in Obsidian links `EINRICHTUNG.md`. Unter jeder Frage steht ein kurzes
+Beispiel in Kursivschrift; schreib deine Antwort einfach darunter (Stichworte
+reichen, etwa zehn Minuten Aufwand).
 
-Zwei Angaben helfen dem Agenten besonders:
+Besonders hilfreich für den Agenten sind zwei Angaben:
 
-- **Bei jedem Thema:** welche anderen Wörter du dafür benutzt und ob es sich
-  langsam, mittel oder schnell ändert. Mit den Wörtern findet er später, was
-  du meinst; am Tempo erkennt er, wann eine Quelle zu alt ist.
-- **Bei einem Vorhaben:** der Termin, falls es einen gibt. Daraus wird eine
-  Frist, an die er dich erinnert.
+- **Bei jedem Thema:** welche Synonyme du verwendest und ob sich das Thema
+  langsam, mittel oder schnell ändert. So findet er später relevante Stellen und
+  erkennt, wann eine Quelle veraltet.
+- **Bei Vorhaben:** ein konkreter Termin, falls vorhanden. Daraus entsteht eine
+  Frist in der Übergabe.
 
-Zum Abgucken liegen ausgefüllte Beispiele in `handbuch/steckbriefe/`, alle
-erfunden; nimm den, der dir am nächsten ist, kopier seinen Text in
-`EINRICHTUNG.md` und änder ihn, bis er stimmt:
+Als Vorlage liegen vier erfundene Steckbriefe in `handbuch/steckbriefe/` — du
+kannst den passendsten nach `EINRICHTUNG.md` kopieren und anpassen:
 
 | Beispiel | Für wen |
 |---|---|
@@ -115,321 +107,264 @@ erfunden; nimm den, der dir am nächsten ist, kopier seinen Text in
 | [buch.md](steckbriefe/buch.md) | Lesen: ein Buch oder eine Reihe begleiten |
 | [garten.md](steckbriefe/garten.md) | Privat: ein Hobby über Jahre |
 
-Du kannst den Schritt auch überspringen: Dann fragt der Agent in Schritt 5
-alles im Gespräch ab. Schreib Rollen statt Namen („meine Teamleitung“), denn
-auch der Steckbrief geht an den Anbieter. Steht doch ein Name darin, bleibt
-er im Steckbrief stehen, die Datei gehört dir; ins Wiki schreibt der Agent
-an seiner Stelle die Rolle.
+Du kannst diesen Schritt auch überspringen; dann fragt der Agent in Schritt 5
+alles im Gespräch ab. Verwende hier Rollen statt Klarnamen (siehe *Bevor du
+anfängst*); ins Wiki übernimmt der Agent ohnehin nur die Rolle.
 
 ## Schritt 4 · Dein Programm einrichten
 
-Lies nur den Abschnitt zu deinem Programm. Am Ende ist es überall gleich: Das
-Programm ist in deinem Wiki-Ordner gestartet, und du kannst dem Agenten
-schreiben.
+Lies nur den Abschnitt für dein gewähltes Programm. Ziel ist überall dasselbe:
+Das Programm läuft in deinem Wiki-Ordner, und du kannst dem Agenten schreiben.
 
-Jeden Auftrag kannst du als Satz schreiben („Nimm die neue Quelle auf.“)
-oder als Befehl geben. Die Befehle heißen überall gleich, nur das Zeichen
-davor ist verschieden:
-
-| Programm | So gibst du den Befehl „einrichten“ |
-|---|---|
-| Claude Code | `/einrichten` |
-| Codex | `$einrichten`; die Liste zeigt `/skills` |
-| Gemini CLI | `/einrichten` |
-| pi | `/skill:einrichten` |
-| opencode | `/einrichten` |
-
-Kann dein Programm etwas nicht, etwa keine PDFs lesen oder keine Befehle auf
-deinem Rechner ausführen, sagt der Agent das und bittet dich um den
-fehlenden Schritt. Was er dann stattdessen tut, steht in
-`agent/regeln/PROGRAMME.md`.
+Jeden Auftrag kannst du als normalen Satz oder als Kurzbefehl geben (Übersicht
+und Präfix je Programm stehen in der
+[README](../README.md#was-du-sagen-kannst)). Kann dein Programm etwas nicht —
+etwa PDFs lesen oder lokale Befehle ausführen —, sagt der Agent es dir und
+nutzt den passenden Ausweichweg (`agent/regeln/PROGRAMME.md`).
 
 ### Claude-App
 
-Auf der [Seite zur Claude-App](https://code.claude.com/docs/de/desktop-quickstart)
-den Download für dein System wählen und die App installieren wie jedes
-andere Programm. Starten und mit deinem Claude-Konto anmelden.
+Lade die App über die
+[Seite zur Claude-App](https://code.claude.com/docs/de/desktop-quickstart)
+herunter, installiere sie und melde dich mit deinem Claude-Konto an.
 
-Oben in der Seitenleiste auf **Code** klicken. Darunter steht ein
-Eingabefeld und unter ihm eine Zeile mit Schaltern:
+Klicke oben in der Seitenleiste auf **Code** und stelle unter dem Eingabefeld
+folgende Schalter ein:
 
-1. **Umgebung** (der erste Schalter): den obersten Eintrag unter „Lokal“
-   (Local) wählen. So arbeitet der Agent auf deinem Rechner.
-2. **Ordner** (daneben): „Ordner öffnen …“ (Open folder …) und deinen
-   Wiki-Ordner aussuchen.
-3. **Modus**: „Änderungen akzeptieren“ (Accept edits). Dann legt der Agent
-   Seiten an, ohne bei jeder einzelnen zu fragen; alles andere fragt er
-   weiter vorher. Eine Quelle berührt oft zehn und mehr Seiten.
-4. Steht dort ein Schalter **Worktree**, lass ihn aus. Sonst schreibt der
-   Agent in eine Kopie und nicht in dein Wiki.
+1. **Umgebung:** obersten Eintrag unter „Lokal“ (Local) wählen.
+2. **Ordner:** „Ordner öffnen …“ (Open folder …) und deinen Wiki-Ordner wählen.
+3. **Modus:** „Änderungen akzeptieren“ (Accept edits). So kann der Agent Seiten
+   anlegen, ohne bei jeder einzelnen nachzufragen (eine Quelle berührt oft zehn
+   oder mehr Seiten); alles andere fragt er weiterhin ab.
+4. **Worktree:** falls sichtbar, ausgeschaltet lassen — sonst schreibt der
+   Agent in eine Kopie statt in dein Wiki.
 
-Fragt die App, ob du den Dateien im Ordner vertraust, wählst du Ja. Es sind
-nur Textdateien.
+Fragt die App, ob du den Dateien im Ordner vertraust, wähle „Ja“ (darin liegen
+die Regeln für den Agenten).
 
-**Lieber im Terminal?** Wer es kennt: Claude Code nach der
+**Lieber im Terminal?** Claude Code nach der
 [Terminal-Anleitung](https://code.claude.com/docs/de/terminal-guide)
-installieren, im Wiki-Ordner `claude` starten. Alles Weitere gilt genauso;
-wo hier ein Knopf steht, drückst du dort Esc.
+installieren und im Wiki-Ordner `claude` starten. Alles Weitere gilt genauso;
+zum Unterbrechen drückst du dort Esc.
 
 ### Codex
 
 Codex nach der [Anleitung von OpenAI](https://learn.chatgpt.com/docs/codex/cli)
-installieren, im Terminal in den Wiki-Ordner wechseln und `codex` starten.
-Beim ersten Start meldest du dich mit deinem ChatGPT-Konto an („Sign in with
-ChatGPT“) oder mit einem API-Schlüssel.
+installieren, im Terminal in den Wiki-Ordner wechseln und `codex` starten. Beim
+ersten Start meldest du dich mit deinem ChatGPT-Konto („Sign in with ChatGPT“)
+oder einem API-Schlüssel an.
 
-Wichtig: Dein Wiki-Ordner steht anfangs nicht unter `git`. Für solche Ordner
-schlägt Codex beim Start vor, nur zu lesen. Dann kann der Agent keine Seiten
-anlegen. Stell mit `/permissions` um auf „Auto“: Damit darf er im Wiki-Ordner
-lesen, schreiben und Befehle ausführen und fragt für alles außerhalb
+Wichtig: Da dein Wiki-Ordner anfangs kein Git-Repository ist, startet Codex oft
+nur lesend. Stelle mit `/permissions` auf „Auto“, damit der Agent im
+Wiki-Ordner schreiben darf und bei allem außerhalb nachfragt
 ([Rechte in Codex](https://learn.chatgpt.com/docs/agent-approvals-security)).
 
-Ohne Terminal: Die
+Ohne Terminal: die
 [ChatGPT-Desktop-App](https://learn.chatgpt.com/docs/app) installieren,
 anmelden, deinen Wiki-Ordner öffnen, „Codex“ wählen und einen neuen Chat
-beginnen.
+starten.
 
 ### Gemini CLI
 
 Gemini CLI nach der
-[Anleitung](https://geminicli.com/docs/get-started/installation/)
-installieren (sie braucht Node.js), im Terminal in den Wiki-Ordner wechseln
-und `gemini` starten. Zum Anmelden brauchst du einen API-Schlüssel oder eine
-Lizenz deiner Organisation; wie das geht, steht unter
-[Anmeldung](https://geminicli.com/docs/get-started/authentication/). Gemini
-CLI liest die Regeln über die Datei `GEMINI.md`, die auf `AGENTS.md`
-verweist; ändern musst du daran nichts.
+[Anleitung](https://geminicli.com/docs/get-started/installation/) installieren
+(benötigt Node.js), im Terminal in den Wiki-Ordner wechseln und `gemini`
+starten. Für die Anmeldung brauchst du einen API-Schlüssel oder eine
+Organisations-Lizenz
+([Anmeldung](https://geminicli.com/docs/get-started/authentication/)). Gemini
+CLI liest die Regeln automatisch über `GEMINI.md`.
 
-Die Anmeldung mit einem privaten Google-Konto, kostenlos oder mit
-Google-Abo, hat Google im Juni 2026 abgestellt und verweist dafür auf sein
-neues Programm Antigravity
+Die Anmeldung mit privaten Google-Konten hat Google im Juni 2026 eingestellt
+und verweist dafür auf Antigravity
 ([Hinweis von Google](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals)).
-Nach dessen Anleitung liest Antigravity `AGENTS.md` und die Befehle aus
-`.agents/skills/`, also dieselben Dateien, die Fundus mitbringt
+Laut Dokumentation liest Antigravity `AGENTS.md` und `.agents/skills/` direkt
 ([Regeln](https://antigravity.google/docs/rules),
-[Umstieg von Gemini CLI](https://antigravity.google/docs/cli/gcli-migration)).
-Mit Fundus ausprobiert haben wir Antigravity noch nicht.
+[Umstieg](https://antigravity.google/docs/cli/gcli-migration)); mit Fundus ist
+Antigravity noch nicht getestet.
 
 ### pi
 
-pi nach dem [Quickstart](https://docs.pi.dev/latest/quickstart)
-installieren, im Terminal in den Wiki-Ordner wechseln und `pi` starten. Mit
-`/login` wählst du einen Anbieter und meldest dich mit einem Abo oder einem
-API-Schlüssel an, mit `/model` wählst du das Modell. Für ein lokales Modell
-folgst du der Anleitung zu
-[lokalen Modellen](https://docs.pi.dev/latest/models). Unter Windows braucht
-pi für Befehle [Git für Windows](https://docs.pi.dev/latest/windows).
+pi nach dem [Quickstart](https://docs.pi.dev/latest/quickstart) installieren,
+im Terminal in den Wiki-Ordner wechseln und `pi` starten. Mit `/login` verbindest
+du einen Anbieter, mit `/model` wählst du das Modell; für lokale Modelle siehe
+[lokale Modelle](https://docs.pi.dev/latest/models). Unter Windows benötigt pi
+[Git für Windows](https://docs.pi.dev/latest/windows).
 
-pi fragt nicht vor jedem Schritt um Erlaubnis
-([Sicherheit](https://docs.pi.dev/latest/security)). Richte deshalb das
-Sicherheitsnetz ein, das der Agent dir in Schritt 5 anbietet, oder kopier den
-Ordner vorher.
+Da pi nicht vor jedem Schritt nachfragt
+([Sicherheit](https://docs.pi.dev/latest/security)), richte das Git-Sicherheitsnetz
+in Schritt 5 ein oder sichere deinen Ordner vorher als Kopie.
 
 ### opencode
 
-opencode nach der [Anleitung](https://opencode.ai/docs/) installieren; dort
-gibt es auch eine Desktop-App für Mac und Windows. Im Terminal in den
-Wiki-Ordner wechseln und `opencode` starten. Mit `/connect` verbindest du
-ein Konto bei einem Anbieter, mit `/models` wählst du das Modell
-([Anbieter](https://opencode.ai/docs/providers)). Läuft auf deinem Rechner
-Ollama mit einem Modell, findet opencode es von selbst, ohne Konto.
+opencode nach der [Anleitung](https://opencode.ai/docs/) installieren (auch als
+Desktop-App für Mac und Windows verfügbar), im Terminal in den Wiki-Ordner
+wechseln und `opencode` starten. Mit `/connect` verbindest du einen Anbieter,
+mit `/models` wählst du das Modell
+([Anbieter](https://opencode.ai/docs/providers)). Ein lokal laufendes Ollama
+erkennt opencode automatisch.
 
-opencode fragt, bevor der Agent etwas tut, für das du noch keine Regel
-festgelegt hast ([Rechte](https://opencode.ai/docs/permissions)). Eine Quelle
-berührt oft zehn und mehr Seiten: Wähl beim Schreiben von Seiten „Allow
-always“, dann gilt die Erlaubnis für diesen Ordner weiter.
+opencode fragt bei neuen Aktionen um Erlaubnis
+([Rechte](https://opencode.ai/docs/permissions)). Wähle beim Schreiben im
+Wiki-Ordner „Allow always“, damit du nicht bei jeder Seite einzeln bestätigen
+musst.
 
 ### Ein anderes Programm
 
-Starte es im Wiki-Ordner und frag als Erstes: „Welche Regeln hast du
-gelesen?“ Nennt der Agent `AGENTS.md`, kann es losgehen. Sonst schreib ihm:
-„Lies AGENTS.md und halte dich daran.“
+Starte es im Wiki-Ordner und frage zuerst: „Welche Regeln hast du gelesen?“
+Nennt der Agent `AGENTS.md`, kann es losgehen — sonst schreibe: „Lies AGENTS.md
+und halte dich daran.“
 
 ## Schritt 5 · Die erste Sitzung: einrichten
 
-Tippe als Erstes:
+Schreib dem Agenten als Erstes:
 
 > Richte mein Wiki ein.
 
-(oder den Befehl „einrichten“ deines Programms, siehe Schritt 4). Der Agent
-liest seine Regeln und deinen
-Steckbrief, fragt in höchstens drei Runden nach, was noch fehlt, und zeigt
-dir dann einen Entwurf: was er in `SOUL.md` einträgt, welche Themenbereiche
-er anlegt, welche Leitfragen er notiert und welche Seiten entstehen. Erst
-nach deinem Ja schreibt er. Danach bietet er dir an, ein Sicherheitsnetz mit
-`git` einzurichten, falls das installiert ist.
+(oder den passenden Kurzbefehl). Der Agent liest seine Regeln und deinen
+Steckbrief, klärt fehlende Punkte in höchstens drei kurzen Runden und zeigt dir
+dann seinen Entwurf für `SOUL.md`, Themenbereiche, Leitfragen und erste Seiten.
+Erst nach deinem Ja schreibt er. Danach bietet er an, ein Sicherheitsnetz mit
+`git` anzulegen, sofern `git` installiert ist.
 
-`SOUL.md` gehört dir. Sie besteht aus kurzen Feldern in eckigen Klammern: für
-wen der Agent arbeitet, Ton, wofür das Wiki da ist, Themenbereiche, woran du
-gerade arbeitest, welchen Quellen du traust und was der Agent bei dir lassen
-soll. Der Agent ersetzt nur die Klammern und zeigt dir vorher je Feld, was
-dort stand und was dort stehen wird. Was du selbst formuliert hast,
-übernimmt er im Wortlaut. Du kannst die Datei jederzeit selbst ändern.
+In `SOUL.md` ersetzt der Agent nur die Platzhalter in eckigen Klammern und
+zeigt dir vorher je Feld den alten und neuen Text. Deine eigenen Formulierungen
+übernimmt er wörtlich; du kannst die Datei später jederzeit selbst anpassen.
+Für jedes Vorhaben entsteht eine eigene Projektseite (mit Frist in der Übergabe,
+wenn du einen Termin nennst).
 
-Für jedes Vorhaben legt er eine eigene Seite an, mit deinem Satz. Nennst du
-einen Termin, steht er danach als Frist in der Übergabe.
+Geht es um Dienstliches oder um Daten anderer Menschen, schlägt der Agent eine
+strengere Regel vor und nennt ein konkretes Beispiel dafür, was danach gesperrt
+ist. Überlege kurz, ob du sie aktivieren willst — danach hält er sie strikt ein,
+bis du sie selbst wieder änderst.
 
-Kommen Namen oder Dienstliches vor, schlägt der Agent eine strengere Regel
-für Angaben über andere Menschen vor und nennt ein Beispiel, was danach nicht
-mehr geht. Überleg kurz, ob du das willst: Eine solche Regel hält er auch
-dann ein, wenn du später im Einzelfall etwas anderes möchtest, bis du sie
-änderst.
-
-Größere Aufträge kündigt der Agent vorher in einem Satz an, damit du
-weißt, was passiert. Was er geändert hat, zeigt dir dein Programm; die
-Claude-App etwa als kleine Zahl wie `+12 -1`, ein Klick darauf zeigt es
-Zeile für Zeile. Fragt das Programm um Erlaubnis für einen Befehl, etwa für
-das Sicherheitsnetz, kannst du zustimmen.
-
-Stell die Fenster nebeneinander, links dein Programm, rechts Obsidian. Dann
-siehst du, was der Agent schreibt, während er es schreibt.
+Größere Änderungen kündigt der Agent kurz vorher an. Stell die Fenster am besten
+nebeneinander — links dein Agenten-Programm, rechts Obsidian —, dann siehst du
+live, was entsteht.
 
 ## Schritt 6 · Die erste Quelle
 
-Leg im Finder oder Explorer eine Datei nach `quellen/eingang/`, etwa ein PDF,
-einen Artikel aus dem Web Clipper oder eine eigene Notiz. Die Notiz legst du
-in Obsidian an: Rechtsklick links auf `eingang` → „Neue Notiz“ (New note), ein
-paar Sätze schreiben. Zieh Quellen nicht ins Eingabefeld deines Programms:
-Dort landen sie nicht im Eingang, und der Agent kann sie nicht archivieren.
+Lege eine erste Datei in `quellen/eingang/` ab: ein PDF, einen Artikel über den
+Web Clipper oder eine eigene Notiz (in Obsidian: Rechtsklick links auf `eingang`
+→ „Neue Notiz“). Ziehe Quellen nicht direkt ins Chat-Eingabefeld deines
+Programms — dann landen sie nicht im Eingang und lassen sich nicht archivieren.
 
-Was du in `Backticks` setzt, auch in einer fremden Quelle, übernimmt der Agent
-wörtlich als deine Stimme in einen farbig abgesetzten `[!ich]`-Block. Eine
-Aufgabe mit `` `#später` `` steht am Ende der Sitzung in der Übergabe. Dann schreib:
+Text in `Backticks` (auch innerhalb fremder Quellen) übernimmt der Agent
+wörtlich als deine Stimme in einen farbigen `[!ich]`-Block. Eine Aufgabe mit
+`` `#später` `` landet am Sitzungsende in der Übergabe. Danach schreibst du:
 
 > Nimm die neue Quelle auf.
 
-Der Agent legt eine Seite zur Quelle an und schreibt, was sie zu deinen
-Themen sagt, auf Themenseiten: eine Seite je Thema, über alle Quellen
-hinweg. Dort schlägst du später nach, die Seite zur Quelle ist der Beleg.
-Dann verschiebt er die Quelle nach `quellen/archiv/`. Fragt er, ob er einen
-neuen Bereich anlegen darf, sag Ja. Nach ein paar Minuten sagt er dir, was
-neu ist, und in Obsidian stehen die Seiten links unter `wiki/`. Wie fertige
-Seiten aussehen, zeigen die [Beispiele](beispiele/README.md).
+Der Agent erstellt eine Quellenseite als Beleg, trägt die Inhalte auf passenden
+Themenseiten zusammen und verschiebt die Originaldatei nach `quellen/archiv/`.
+Fragt er nach einem neuen Bereich, bestätige mit Ja. Nach wenigen Minuten
+erscheinen die neuen Seiten in Obsidian unter `wiki/` (Beispiele unter
+[handbuch/beispiele](beispiele/README.md)).
 
 Gut zu wissen:
 
-- **Mehrere Dateien** nimmt er eine nach der anderen auf und meldet sich
-  nach jeder („2 von 8: … aufgenommen“).
-- **Lange PDFs** (Richtwert: über 30 Seiten) liest er nicht ganz, sondern
-  die Teile, die zu deinen Leitfragen und Vorhaben passen. Welche das waren,
-  steht auf der Seite zur Quelle im Feld `gelesen:`. Suchst du etwas
-  anderes darin, frag einfach: Er sieht dann in der Datei selbst nach.
-- **Rückfragen** zu einer Datei halten die anderen nicht auf. Deine Antwort
-  merkt er sich mit deinem Satz und fragt nicht noch einmal.
-- **Soll eine Datei nicht ins Wiki,** sag es. Sie bleibt im Eingang liegen,
-  bis du sie selbst im Finder oder Explorer löschst; der Agent löscht keine
-  Quellen.
+- **Mehrere Dateien** verarbeitet er nacheinander mit kurzem Fortschritt
+  („2 von 8: … aufgenommen“).
+- **Lange PDFs** (ab ca. 30 Seiten) liest er gezielt passend zu deinen
+  Leitfragen und vermerkt im Feld `gelesen:`, welche Abschnitte er gelesen hat.
+  Suchst du etwas anderes darin, sag es einfach.
+- **Rückfragen** zu einer Datei blockieren die übrigen nicht. Deine Antwort
+  merkt er sich samt Wortlaut und fragt nicht noch einmal.
+- **Dateien ablehnen:** Soll eine Datei nicht ins Wiki, sag es ihm. Sie bleibt
+  im Eingang, bis du sie selbst löschst — der Agent löscht keine Quellen.
 
 ## Du hast schon Notizen?
 
-Viele fangen nicht bei null an: Es gibt einen Ordner mit Word-Dateien und
-PDFs, vielleicht einen alten Obsidian-Vault. Abtippen musst du nichts.
+Wenn du schon Ordner mit PDFs, Textdateien oder einen alten Obsidian-Vault
+hast, musst du nichts abtippen.
 
-0. **Erst aussortieren.** Nimm heraus, was Angaben über andere Menschen
-   enthält: Namen oder anderes über Kinder, Eltern oder Kolleginnen, auch nur
-   Initialen mit Gruppe und Vorfall, etwa Protokolle oder Fallnotizen. Um
-   solche Angaben zu erkennen, muss der Agent die Datei lesen, und damit geht
-   sie an den Anbieter (siehe *Bevor du anfängst*).
-1. Kopier die übrigen Dateien nach `quellen/bestand/`, gern mit ihren
-   Unterordnern. Kopieren, nicht verschieben: So bleibt dein Original, wo es
-   war. Ein alter Obsidian-Vault darf samt seinem Ordner `.obsidian` hinein,
-   der stört nicht. Aus einem alten fundus-Wiki kopierst du nur `wiki/`.
-2. Schreib dem Agenten:
+0. **Erst aussortieren:** Entferne vor dem Kopieren alle Dateien und Ordner mit
+   persönlichen Angaben über andere Menschen (Namen, Initialen mit Gruppe und
+   Vorfall, Protokolle, Fallnotizen) — siehe *Bevor du anfängst*. Das gilt auch
+   für Word-Dateien und verräterische Dateinamen.
+1. **Kopieren (nicht verschieben):** Kopiere die übrigen Dateien samt
+   Unterordnern nach `quellen/bestand/`, damit deine Originale erhalten bleiben.
+   Ein alter Obsidian-Vault darf komplett samt `.obsidian` hinein. Aus einem
+   älteren Fundus-Wiki kopierst du nur den Ordner `wiki/`.
+2. **Starten:** Schreib dem Agenten:
 
 > Ich habe meine alten Notizen nach quellen/bestand gelegt. Übernimm sie bitte.
 
-**Was der Agent tut.** Er sieht jede Datei durch und führt eine Liste in
-`wiki/meta/bestand.md`: was darin steht und wie weit er ist. Findet er doch
-eine Datei mit Angaben über andere Menschen, liest er nicht weiter, nennt sie
-dir zuerst, ohne die Angaben zu wiederholen, und verarbeitet sie nicht, bis
-du entschieden hast. Er schlägt dir Themenbereiche vor und wartet auf deine
-Antwort. Dann nimmt er sich zur Probe höchstens zehn Dateien vor. Danach
-entscheidest du: Runde für Runde weiter, oder du sagst „mach alles fertig“.
-Im Wiki entstehen Seiten zu deinen Themen, die auf die alten Dateien
-verweisen, mit einem Satz, was jeweils darin steht. Fragen beantwortet er aus
-dem Wiki: Was er noch nicht erschlossen hat, findet er dabei nicht.
+**Wie der Agent vorgeht:** Er inventarisiert die Dateien in
+`wiki/meta/bestand.md`, schlägt Themenbereiche vor und verlinkt zunächst
+höchstens zehn Dateien zur Probe. Danach entscheidest du, ob er rundenweise
+oder komplett weitermacht. Stößt er dabei doch auf eine Datei mit persönlichen
+Angaben, bricht er die Verarbeitung dieser Datei ab, meldet sie dir ohne die
+Angaben zu wiederholen und wartet auf deine Entscheidung (gelesen und an den
+Anbieter übertragen wurde sie zum Erkennen allerdings schon). Im Wiki entstehen
+Themenseiten, die auf deine alten Dateien verweisen; bei Fragen durchsucht der
+Agent nur das Wiki, noch nicht den unerschlossenen Rest.
 
-**Was er nicht tut.** Er ändert, verschiebt und löscht keine Datei in
-`quellen/bestand/`, auch nicht, wenn er fertig ist. Deine eigenen Anmerkungen
-kopiert er nicht ins Wiki, er verweist auf sie. Links in einem alten Vault,
-die ins Leere zeigen, zählt er, repariert sie aber nicht. Soll eine alte Datei
-richtig ins Wiki aufgenommen werden, legst du eine Kopie nach
+**Was unverändert bleibt:** Der Agent ändert, verschiebt und löscht keine Datei
+in `quellen/bestand/`, kopiert keine eigenen Anmerkungen daraus ins Wiki und
+repariert keine toten Links alter Vaults (er zählt sie nur). Soll eine alte
+Datei vollständig ins Wiki aufgenommen werden, lege eine Kopie nach
 `quellen/eingang/`.
 
-**Word-Dateien** (`.docx`) und andere Formate, die er nicht lesen kann, zählt
-er nur. Öffne sie in Word, speichere sie über „Datei“ → „Speichern unter“ als
-PDF und leg das PDF daneben.
+**Word-Dateien (`.docx`)** und andere nicht lesbare Formate zählt der Agent
+nur. Speichere wichtige `.docx`-Dateien in Word über „Datei“ → „Speichern
+unter“ als PDF und lege das PDF daneben.
 
 ## So geht es weiter
 
-Zum Weiterarbeiten dein Programm wieder im Wiki-Ordner starten und eine neue
-Sitzung beginnen. In der Claude-App: **Code**, neue Sitzung, unter dem
-Eingabefeld deinen Wiki-Ordner wählen, falls er nicht schon dort steht. Dann:
-„Wo stehen wir?“ (oder der Befehl „stand“).
+Für die nächste Sitzung startest du dein Programm wieder im Wiki-Ordner (in der
+Claude-App: **Code**, neue Sitzung, Wiki-Ordner prüfen) und beginnst mit
+„Wo stehen wir?“ (oder `/stand`).
 
-Am Anfang reichen drei Sätze:
+Am Anfang genügen drei Sätze: **„Nimm die neue Quelle auf.“**, **„Was wissen
+wir über …?“** und **„Feierabend.“** Alles Weitere schlägt der Agent bei Bedarf
+vor — etwa eine Prüfung nach zehn Quellen, die Bestandsübernahme oder einen
+Textentwurf. Ob eine Leitfrage als beantwortet gilt, entscheidest immer du. Die
+vollständige Befehlsliste steht in der
+[README](../README.md#was-du-sagen-kannst), die Begriffe im
+[Glossar](GLOSSAR.md).
 
-| Du sagst | Es passiert |
-|---|---|
-| „Nimm die neue Quelle auf.“ | Die Quelle wird Wissen im Wiki. |
-| „Was wissen wir über …?“ | Antwort mit Fundstellen, auf Wunsch als Seite gesichert. |
-| „Feierabend.“ | Der Agent schreibt die Übergabe für das nächste Mal. |
+Alles Nachzählbare (tote Links, fehlende Felder, Zukunftsdaten, Fristen) prüft
+das mitgelieferte Prüfwerkzeug. Ist `node` installiert, startet der Agent es
+nach Änderungen selbst; ohne `node` prüft er von Hand und weist dich darauf hin
+(denselben Bericht zeigt die [Ansicht](ANSICHT.md#prüfung) jederzeit unter
+„Prüfung“).
 
-Alles Weitere schlägt dir der Agent vor, wenn es passt: eine Prüfung nach
-zehn Quellen, das Übernehmen alter Notizen, einen Brief aus deinem Wiki.
-Meint er, eine deiner Leitfragen sei beantwortet, fragt er dich; erst nach
-deinem Ja gilt sie als beantwortet. Die
-ganze Liste mit Befehlen steht in der [README](../README.md#drei-sätze-zum-anfangen),
-die Wörter, die dabei fallen, im [Glossar](GLOSSAR.md).
-
-Was sich nachzählen lässt (Links ins Leere, fehlende Angaben, Daten in der
-Zukunft, Fristen), rechnet ein mitgeliefertes Prüfwerkzeug aus. Der Agent
-startet es selbst, nach jedem Auftrag, der Seiten ändert, wenn auf deinem
-Rechner `node` vorhanden ist. Installieren musst du dafür nichts: Ohne
-`node` prüft er von Hand und sagt dir das, und denselben Bericht siehst du
-jederzeit in der [Ansicht](ANSICHT.md#prüfung) unter „Prüfung“.
-
-Macht der Agent etwas falsch, sag es ihm. Er notiert die Korrektur und nennt
-dir bei „Feierabend“, wie viele es waren. Was zweimal passiert, schlägt er
-dir als Regel vor, und du entscheidest. Solche Regeln und alles, was du
-sonst anpasst, stehen in `eigen/`; dort bleiben sie bei jedem Update.
+Macht der Agent einen Fehler, sag es ihm. Er notiert Korrekturen und berichtet
+zum Feierabend darüber; taucht ein Problem zweimal auf, schlägt er eine feste
+Regel vor. Alle eigenen Regeln und Anpassungen landen in `eigen/` und bleiben
+bei jedem Update erhalten.
 
 ## Neue Fundus-Version
 
-Auf [github.com/4e696b6f/fundus](https://github.com/4e696b6f/fundus) „Code“ →
-„Download ZIP“ drücken und die ZIP-Datei, ohne sie zu entpacken, in deinen
-Wiki-Ordner legen. Dann dem Agenten schreiben:
+Lade auf [github.com/4e696b6f/fundus](https://github.com/4e696b6f/fundus) die
+aktuelle ZIP („Code“ → „Download ZIP“) herunter und lege sie — ohne sie zu
+entpacken — direkt in deinen Wiki-Ordner. Dann schreibst du dem Agenten:
 
 > Aktualisiere Fundus mit der ZIP im Ordner.
 
-(oder der Befehl „aktualisieren“). Er sagt dir, was neu ist, sichert vorher (mit `git`
-selbst, sonst bittet er dich, den Ordner zu kopieren), tauscht nur die
-Dateien von Fundus aus und lässt deine unberührt: `SOUL.md`, `EINRICHTUNG.md`,
-`eigen/`, `quellen/`, `wiki/`, `ausgaben/`. Danach kannst du die ZIP löschen.
+(oder `/aktualisieren`). Er zeigt dir, was neu ist, legt vorher eine Sicherung
+an (per `git` oder bittet dich um eine Kopie), tauscht nur die Fundus-Dateien
+aus und lässt deine Dateien unberührt (`SOUL.md`, `EINRICHTUNG.md`, `eigen/`,
+`quellen/`, `wiki/`, `ausgaben/`). Danach kannst du die ZIP-Datei löschen.
 
-Nach dem Austausch stellt der Agent dein Wiki auf die neue Version um und
-sagt dir, was neu ist. Beim Schritt auf 0.6 heißt das: Er bringt die
-Übergabe in die neue Form, bietet einmal an, aus deiner `SOUL.md` die
-Abschnitte zu entfernen, die jetzt in seinen Regeln stehen, und legt dir die
-Leitfragen vor, die bisher als beantwortet galten. An `SOUL.md` ändert er
-nichts ohne dein Ja. Beim Schritt auf 0.7 kommen die Befehle für die
-anderen Programme dazu. Eigene Befehle, die du dir hast anlegen lassen,
-bleiben; der Agent bietet an, sie auch für das Programm anzulegen, mit dem
-du jetzt arbeitest.
+Nach dem Tausch führt der Agent nötige Umstellungen durch (z. B. neues
+Übergabeformat beim Schritt auf 0.6 oder neue Programmbefehle bei 0.7), ändert
+an deiner `SOUL.md` aber nichts ohne dein Ja. Eigene Befehle bleiben erhalten
+und werden auf Wunsch für dein aktuelles Programm mitangelegt.
 
-Kommst du von 0.4, kennt dein Agent den Befehl noch nicht. Schreib dann:
+Kommst du noch von Version 0.4, kennt dein Agent den Befehl noch nicht. Schreib
+dann:
 
 > Aktualisiere Fundus mit der ZIP im Ordner. Der Ablauf steht in der ZIP
 > unter agent/ablaeufe/aktualisieren.md.
 
 ## Sicherheitsnetz
 
-Kopier den Wiki-Ordner jede Woche auf einen USB-Stick oder an einen anderen
-Ort. Mit `git` kannst du jede Änderung des Agenten nachsehen und zurücknehmen;
-beim Einrichten bietet der Agent an, es für dich anzulegen. „Gesichert“
-sagt er nur, wenn er wirklich gesichert hat. Hast du Fundus
-mit `git clone` geholt, lade dein Wiki nie zu GitHub hoch: Das
-Fundus-Repository ist öffentlich.
+Kopiere den Wiki-Ordner regelmäßig (z. B. wöchentlich) auf einen USB-Stick oder
+an einen zweiten Ort. Mit `git` lässt sich zusätzlich jede Änderung des Agenten
+nachvollziehen und rückgängig machen; beim Einrichten bietet der Agent an, es
+für dich einzurichten. Falls du Fundus per `git clone` geholt hast, lade dein
+Wiki niemals in das öffentliche Fundus-Repository hoch.
 
 ## Wenn es hakt
 
@@ -437,25 +372,25 @@ In jedem Programm:
 
 | Was du siehst | Was du tust |
 |---|---|
-| Der Agent weiß nichts von deinem Wiki. | Falscher Ordner: Das Programm im Wiki-Ordner neu starten (Claude-App: neue Sitzung, unter dem Eingabefeld den Wiki-Ordner wählen). |
+| Der Agent weiß nichts von deinem Wiki. | Falscher Ordner: Programm im Wiki-Ordner neu starten (Claude-App: neue Sitzung, Wiki-Ordner unter dem Eingabefeld wählen). |
 | Der Agent kennt seine Regeln nicht. | Frag: „Welche Regeln hast du gelesen?“ Fehlt `AGENTS.md`, schreib: „Lies AGENTS.md und halte dich daran.“ |
-| Obsidian zeigt die neuen Seiten nicht. | Unten links auf den Vault-Namen, „Vaults verwalten“ (Manage vaults), deinen Wiki-Ordner öffnen. |
-| Der Agent sagt, er habe „von Hand geprüft“. | Auf deinem Rechner fehlt `node`. Du musst nichts tun; den gerechneten Bericht zeigt die [Ansicht](ANSICHT.md#prüfung) unter „Prüfung“. |
-| Die Ansicht warnt vor einem Datum in der Zukunft. | Meist hat der Agent ein Datum geraten. Sag ihm „prüfen“ und welcher Tag heute ist. |
-| Der Agent kann ein eingescanntes PDF nicht lesen. | Nicht jedes Programm liest Scans. Leg die Seite als Bild ab (`.png`, `.jpg`), das sieht sich der Agent an; sonst den Text abtippen. |
-| Der Agent tut etwas, das du nicht willst. | Unterbrechen (Claude-App: Stopp-Knopf, im Terminal Esc), dann sagen, was du stattdessen willst. |
-| Die Befehle fehlen. | Neue Sitzung im Wiki-Ordner starten und das Zeichen aus Schritt 4 prüfen. Die Sätze wirken immer, auch ohne Befehl. |
+| Obsidian zeigt die neuen Seiten nicht. | Unten links auf den Vault-Namen → „Vaults verwalten“ (Manage vaults) → Wiki-Ordner öffnen. |
+| Der Agent sagt, er habe „von Hand geprüft“. | Auf deinem Rechner fehlt `node`. Du musst nichts installieren; den gerechneten Bericht zeigt die [Ansicht](ANSICHT.md#prüfung). |
+| Die Ansicht warnt vor einem Datum in der Zukunft. | Meist hat der Agent ein Datum geraten. Sag ihm „prüfen“ und nenne das heutige Datum. |
+| Der Agent kann ein eingescanntes PDF nicht lesen. | Nicht jedes Programm liest Scans. Seite als Bild (`.png`, `.jpg`) ablegen oder Text abtippen. |
+| Der Agent tut etwas, das du nicht willst. | Unterbrechen (Claude-App: Stopp-Knopf, Terminal: Esc) und korrigieren. |
+| Die Befehle fehlen. | Neue Sitzung im Wiki-Ordner starten und das Präfix prüfen ([README](../README.md#was-du-sagen-kannst)). Die Sätze wirken immer. |
 
 Je Programm:
 
 | Programm | Was du siehst | Was du tust |
 |---|---|---|
-| Claude-App | **Code** fehlt, oder die App will ein Upgrade. | Prüfen, ob dein Claude-Konto bezahlt ist; nach der Anmeldung die App neu starten. |
-| Claude-App | Windows: Die App verlangt Git. | Die App aktualisieren; ältere Versionen fragten danach, obwohl es nicht nötig ist. |
-| Claude-App | Der Agent sagt, er habe Seiten angelegt, aber Obsidian zeigt sie nicht. | Unter dem Eingabefeld ist **Worktree** an: neue Sitzung, Worktree aus, den Auftrag noch einmal geben. |
-| Claude Code im Terminal | „command not found“ bei `claude`. | Terminal schließen, neu öffnen, noch einmal; sonst „Fehlerbehebung“ in der [Terminal-Anleitung](https://code.claude.com/docs/de/terminal-guide). |
+| Claude-App | **Code** fehlt, oder die App verlangt ein Upgrade. | Prüfen, ob ein bezahltes Claude-Konto aktiv ist; nach der Anmeldung App neu starten. |
+| Claude-App | Windows: Die App verlangt Git. | App aktualisieren; ältere Versionen fragten unnötig danach. |
+| Claude-App | Seiten wurden laut Agent angelegt, erscheinen aber nicht in Obsidian. | Unter dem Eingabefeld ist **Worktree** aktiv: neue Sitzung starten, Worktree ausschalten, Auftrag wiederholen. |
+| Claude Code (Terminal) | „command not found“ bei `claude`. | Terminal schließen, neu öffnen, nochmal testen; sonst „Fehlerbehebung“ in der [Terminal-Anleitung](https://code.claude.com/docs/de/terminal-guide). |
 | Codex | Der Agent liest, schreibt aber nichts. | Codex läuft nur lesend: mit `/permissions` auf „Auto“ stellen ([Rechte](https://learn.chatgpt.com/docs/agent-approvals-security)). |
-| Gemini CLI | Die Anmeldung mit dem Google-Konto geht nicht. | Für private Konten abgestellt, siehe Schritt 4: API-Schlüssel nehmen oder ein anderes Programm. |
+| Gemini CLI | Anmeldung mit Google-Konto scheitert. | Für private Konten eingestellt (siehe Schritt 4): API-Schlüssel nutzen oder anderes Programm wählen. |
 | pi | Kein Modell wählbar. | Mit `/login` bei einem Anbieter anmelden, dann `/model` ([Anbieter](https://docs.pi.dev/latest/providers)). |
 | pi | Windows: Befehle des Agenten scheitern. | [Git für Windows](https://docs.pi.dev/latest/windows) installieren. |
 | opencode | Kein Modell wählbar. | Mit `/connect` einen Anbieter verbinden, dann `/models` ([Anbieter](https://opencode.ai/docs/providers)). |

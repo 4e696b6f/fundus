@@ -2,37 +2,31 @@
 
 **Wofür:** Wo stehen wir, und was ist als Nächstes dran?
 
-Du liest nur, ohne Log-Eintrag. Grundlage ist, was der Sitzungsbeginn
-gelesen hat (`AGENTS.md`), dazu `wiki/meta/leitfragen.md`. Zahlen schätzt du
-nicht: Sie kommen aus der Zeile `Zahlen:` des Prüfwerkzeugs
-(`agent/ablaeufe/pruefen.md` § 0), sonst aus der Übergabe.
+Nur lesen, kein Log-Eintrag. Zähler und Fälligkeiten kommen deterministisch aus
+`node agent/werkzeug/pruefen.js stand` (ohne Node aus `UEBERGABE.md`), ergänzt
+um `wiki/meta/leitfragen.md`.
 
 ## 1 · Bericht
 
-Höchstens acht Zeilen, nur was zutrifft, in dieser Reihenfolge:
+Höchstens acht Zeilen, nur Zutreffendes, in dieser Reihenfolge:
 
-- Fristen, die vorbei sind, dann Fälliges.
-- *Nächster Schritt* aus der Übergabe, wörtlich.
-- Was bei der Person liegt: `Rückfrage:`-Zeilen, Widersprüche, Zeilen älter
-  als vier Wochen (`agent/ablaeufe/feierabend.md` § 1).
+- Abgelaufene Fristen, dann Fälliges.
+- *Nächster Schritt* aus der Übergabe (wörtlich).
+- Bei der Person: `Rückfrage:`-Zeilen, Widersprüche, Zeilen älter als 4 Wochen.
 - Kommende Fristen, bald Fälliges, nächstes Prüfdatum.
-- Eingang und Bestand: je die Zahl der Dateien.
-- Leitfragen: offen (davon mit Vorschlag ` · dazu:`) und beantwortet, als
-  Zahl.
+- Eingang und Bestand: je die Dateizahl.
+- Leitfragen: offen (davon mit ` · dazu:`) und beantwortet, als Zahl.
 
 ## 2 · Ein Vorschlag
 
-**Genau ein Vorschlag, ein Satz.**
+**Genau ein Vorschlag, ein Satz** — der erste passende Treffer (übrige nicht
+nennen):
 
-Der erste aus dieser Liste, der passt; die übrigen nennst du nicht:
-
-1. Nicht eingerichtet und dazu kein `Entschieden:` in der Übergabe →
-   `einrichten`.
-2. Etwas im Eingang ohne Zeile in der Übergabe → `aufnehmen`.
-3. Eine Prüfung ist fällig (`AGENTS.md` → *Sitzungsbeginn* 3) → `prüfen`.
+1. Nicht eingerichtet ohne `Entschieden:` → `einrichten`.
+2. Neue Datei im Eingang ohne Übergabe-Zeile → `aufnehmen`.
+3. Prüfung fällig (`AGENTS.md` → *Sitzungsbeginn*) → `prüfen`.
 4. Bestand mit offenen Dateien → `übernehmen`.
-5. Offene Leitfragen ohne Seite → welche Art von Quelle sie voranbringt.
+5. Offene Leitfragen ohne Seite → welche Quellenart weiterhilft.
 6. Sonst: eine Frage an das Wiki stellen.
 
-Bei `Erfahrung: neu` (`SOUL.md`) erklärst du den Schritt in einem Halbsatz;
-andere Abläufe stellst du nicht vor.
+Bei `Erfahrung: neu` (`SOUL.md`) den Schritt in einem Halbsatz erklären.

@@ -1,33 +1,28 @@
 # Ablauf: Feierabend
 
-**Wofür:** Stand für das nächste Mal festhalten.
-
-Den Zwischenstand nach jedem Auftrag regelt § 5.
+**Wofür:** Stand für das nächste Mal festhalten. Den Zwischenstand nach jedem
+Auftrag regelt § 5.
 
 ## 0 · Vorher
 
-Bevor du die Übergabe schreibst, in dieser Reihenfolge:
-
-1. Systemdatum abfragen (`AGENTS.md` → *Sitzungsbeginn*).
+In dieser Reihenfolge:
+1. Systemdatum abfragen (`date +%F`).
 2. Lernschleife (§ 3).
-3. Prüfwerkzeug (`agent/ablaeufe/pruefen.md` § 0); seine Schlusszeile
-   `Zahlen:` brauchst du in § 1.
+3. `node agent/werkzeug/pruefen.js` und `node agent/werkzeug/pruefen.js stand`
+   ausführen (liefert alle Zähler und Fälligkeiten für § 1 deterministisch).
 
 ## 1 · Übergabe schreiben
 
-`eigen/gedaechtnis/UEBERGABE.md` **ganz neu schreiben**, nicht anhängen, höchstens
-eine Seite; Erledigtes steht im Log. Das Format ist fest, das Prüfwerkzeug
-prüft es.
+`eigen/gedaechtnis/UEBERGABE.md` **komplett neu schreiben** (höchstens eine
+Seite, festes Format für `pruefen.js`; Erledigtes bleibt im Log). Vorher lesen:
 
-Vorher liest du, was sonst verloren geht:
-
-- die bisherige Übergabe: was unter *Offen* und *Nicht vergessen* weiter
-  gilt, übernimmst du;
-- in `wiki/log.md` alles nach dem letzten Eintrag `sitzung`: jeden Eintrag
-  `entscheidung` und jede Zeile `Offen:`;
-- die offenen Einträge in `wiki/meta/widersprueche.md` (je eine Zeile, mit
-  Link auf die Seite hinter „beide Aussagen auf“) und deine Rückfragen ohne
-  Antwort, auch wenn eine zugleich Lücke ist.
+- bisherige `UEBERGABE.md` (weiter gültige Zeilen unter *Offen* / *Nicht
+  vergessen* übernehmen),
+- nur den **Tail von `wiki/log.md`** seit dem letzten Eintrag `sitzung` (alle
+  `entscheidung`-Einträge und `Offen:`-Zeilen),
+- offene Einträge in `wiki/meta/widersprueche.md` (Link auf die Seite hinter
+  „beide Aussagen auf“) sowie unbeantwortete Rückfragen (auch wenn zugleich
+  Lücke).
 
 ```markdown
 # Übergabe · JJJJ-MM-TT
@@ -39,8 +34,7 @@ Ein Satz: womit die nächste Sitzung anfängt.
 - Rückfrage: Frage · zu <datei oder [[seite]]> · seit JJJJ-MM-TT
 - Entschieden: „wörtlicher Satz der Person“ · zu <datei oder [[seite]]> · am JJJJ-MM-TT · nicht erneut fragen
 - Widerspruch: worin · [[seite]] · seit JJJJ-MM-TT
-- angefangene Arbeit, mit Datei (bei einem Modul mit `ergebnisse: nur-bericht`
-  nur Ablauf und Schritt, ohne Inhalt)
+- angefangene Arbeit, mit Datei (bei Modul mit `ergebnisse: nur-bericht` nur Ablauf und Schritt)
 
 ## Nicht vergessen
 - Quellen seit letzter Prüfung: n
@@ -49,97 +43,59 @@ Ein Satz: womit die nächste Sitzung anfängt.
 - Nächstes Prüfdatum: JJJJ-MM-TT · [[seite]] (oder: keins)
 - Frist JJJJ-MM-TT: was · [[seite]]
 - Von dir vorgemerkt: Aufgabe · [[seite]]
-- Bestand: n Dateien (gibt es `wiki/meta/bestand.md`: deren Zählerzeile)
+- Bestand: n Dateien (mit `wiki/meta/bestand.md`: deren Zählerzeile)
 ```
 
-Die Überschrift trägt das Datum von heute. *Nächster Schritt* nennt nichts,
-was nicht im Wiki steht (`L02`). Ist nichts offen, steht unter *Offen*
-„- nichts“. Die ersten vier Zeilen unter *Nicht vergessen* stehen immer da,
-die übrigen nur, wenn es etwas gibt.
-
-**Zahlen:** Die ersten vier Zeilen und die Zahl der Bestandsdateien nimmst
-du aus dem Prüfwerkzeug (`Zahlen:` und die Zeilen darüber). Läuft es nicht:
-
-- **n:** Einträge `aufnehmen` in `wiki/log.md` nach dem letzten `pruefen`
-  (ohne einen: alle), nachgezählt.
-- **Fällig**, **Bald fällig:** nach `agent/ablaeufe/pruefen.md` § 2, also
-  auch Leitplanken (eigene, Module) und jede `MODUL.md`; für sie steht statt
-  `[[seite]]` Kürzel oder Pfad.
-- **Nächstes Prüfdatum:** im selben Umfang das früheste, das nicht vorbei
-  ist.
-
-**Zeilen:**
-
-- **Rückfrage:** jede Frage von dir ohne Antwort, auch dein Befund zu einer
-  Datei („lässt sich nicht lesen, bitte als PDF“).
-- **Entschieden:** nur mit dem wörtlichen Satz der Person in
-  Anführungszeichen und dem Datum; ohne ihren Satz ist es eine `Rückfrage:`.
-  Je Log-Eintrag `entscheidung` (`agent/ablaeufe/aufnehmen.md` § 7) eine
-  Zeile. Sie ersetzt die `Rückfrage:` zur selben Sache und bleibt, solange
-  die Entscheidung gilt, etwa die Datei im Eingang liegt.
-- **Eingang:** Nach einem Auftrag `aufnehmen` hat jede Datei, die noch in
-  `quellen/eingang/` liegt, genau eine Zeile `Rückfrage:` oder
-  `Entschieden:`; eine frisch abgelegte hat keine.
-- **Frist:** je Termin mit genauem Tag („März 2027“ ist keine), auch jede datierte
-  Nebenangabe (`agent/ablaeufe/aufnehmen.md` § 3). Einen Termin, den du
-  errechnest („Einladung spätestens am …“), trägst du sofort ein, den
-  Rechenweg auf der `projekt`-Seite des Vorhabens. Eine vorbeigegangene
-  Frist nennst du der Person einmal, dann entfällt sie.
-- **Von dir vorgemerkt:** je Aufgabe, die die Person in einem `[!ich]`-Block
-  notiert hat, wörtlich wie dort (etwa `\#später`), mit Link auf die Seite.
-  Sie bleibt, bis die Person sie erledigt oder streicht.
-- Ist eine Zeile `Rückfrage:`, `Entschieden:` oder *Von dir vorgemerkt*
-  älter als vier Wochen, fragst du einmal, ob sie noch gilt.
-- Lücken bleiben in `wiki/meta/luecken.md`, außer als offene Rückfrage.
+**Regeln:**
+- Überschrift mit heutigem Datum; *Nächster Schritt* nennt nichts ohne Beleg
+  (`L02`). Ist nichts offen: `- nichts`. Die ersten vier Zeilen unter *Nicht
+  vergessen* stehen immer, übrige nur bei Bedarf.
+- **Zahlen:** direkt aus `pruefen.js` / `pruefen.js stand` übernehmen (falls
+  Node fehlt: `aufnehmen`-Einträge nach letztem `pruefen` zählen, alle
+  `pruefen_bis:`/`verfaellt:` inkl. Leitplanken und `MODUL.md` prüfen).
+- **Zeilen:** `Entschieden:` braucht wörtlichen Satz in Anführungszeichen +
+  Datum (ersetzt zugehörige `Rückfrage:`, bleibt solange sie gilt). Nach
+  `aufnehmen` hat jede verbleibende Eingangsdatei genau eine `Rückfrage:` oder
+  `Entschieden:`. `Frist:` nur mit genauem Tag (errechnete Termine sofort
+  eintragen, Rechenweg auf `projekt`-Seite; abgelaufene einmal nennen, dann
+  streichen). `Von dir vorgemerkt:` wörtlich wie im `[!ich]`-Block (z. B.
+  `\#später`), bis erledigt/gestrichen. Zeilen älter als 4 Wochen einmal
+  nachfragen. Lücken bleiben in `wiki/meta/luecken.md` (außer als Rückfrage).
 
 ## 2 · Protokoll
 
-Ein Eintrag in `wiki/log.md` vom Typ `sitzung`: was entstanden ist, in drei
-bis fünf Zeilen.
+Einen Eintrag `sitzung` an `wiki/log.md` anhängen: drei bis fünf Zeilen, was
+entstanden ist.
 
 ## 3 · Lernschleife
 
-Du gehst das Gespräch dieser Sitzung durch: Wo hat die Person dich
-korrigiert („nein“, „falsch“, „dein Fehler“, „nicht so“)? Wo hast du selbst
-einen Fehlgriff bemerkt, auch durch das Prüfwerkzeug? Je Fund steht eine
-Zeile in `eigen/gedaechtnis/KORREKTUREN.md`; was fehlt, trägst du jetzt
-nach. Die Zahl der Zeilen aus dieser Sitzung nennst du in § 4, auch die 0.
+Gespräch durchgehen: Wo gab es Korrekturen der Person oder eigene Fehlgriffe
+(auch durch `pruefen.js`)? Fehlende Zeilen in
+`eigen/gedaechtnis/KORREKTUREN.md` nachtragen (`SCHEMA.md`). Zahl dieser
+Sitzung in § 4 nennen (auch 0).
 
-Kommt derselbe Schlüssel zum zweiten Mal vor, schlägst du vor, die Lehre als
-Regel in `eigen/EIGEN.md` → *Aus Korrekturen gelernt* einzutragen (oder als
-eigene Leitplanke in `eigen/leitplanken/`), nie in `AGENTS.md` oder `agent/`:
-Die ersetzt jedes Update. Die Person entscheidet; trägst du ein, steht die
-Regel in `KORREKTUREN.md` unter *Zur Regel geworden*. Betrifft die Lehre
-Fundus selbst, schlägst du vor, sie als Issue zu melden.
+Taucht derselbe Schlüssel zum zweiten Mal auf, Regel in `eigen/EIGEN.md` →
+*Aus Korrekturen gelernt* (oder eigene Leitplanke in `eigen/leitplanken/`)
+vorschlagen — nie in `AGENTS.md` oder `agent/`. Nach Zustimmung in
+`KORREKTUREN.md` unter *Zur Regel geworden* umhängen; betrifft es Fundus
+selbst, Issue vorschlagen. Frühere Fehler nur mit Beleg (Datei, Zeile)
+eintragen; damals regelkonformes Handeln ist kein Fehler.
 
-Einen Fehler einer früheren Sitzung trägst du nur mit Beleg (Datei, Zeile)
-ein. Erlaubten die Regeln das damalige Vorgehen, war es keiner, auch nicht in
-dem, was du der Person sagst.
+## 4 · Letzte Zeile & Sichern
 
-## 4 · Letzte Zeile an die Person
+Ein Satz: womit die nächste Sitzung beginnt + Korrekturzahl (§ 3) + offene
+*Muss*-Befunde aus `pruefen.js`.
 
-Ein Satz: was die nächste Sitzung als Erstes tun wird, dazu die Zahl der
-Korrekturen (§ 3) und, was das Prüfwerkzeug unter *Muss behoben werden* noch
-meldet.
-
-**Sichern:** Nennt `git rev-parse --show-toplevel` den Wiki-Ordner (eigenes
-Repository) und gibt es Änderungen ohne Commit, fragst du in einem zweiten
-Satz, ob du den Stand sichern sollst: ein lokaler Commit des ganzen Ordners,
-kein Hochladen. Nennt der Befehl einen Ordner darüber (fremdes Repository):
-kein Commit, nur der Hinweis. „Gesichert“ sagst du nur nach einem Commit.
+Prüfen mit `git rev-parse --show-toplevel`: Zeigt es auf den Wiki-Ordner und
+gibt es uncommittete Änderungen, in einem zweiten Satz lokalen Commit anbieten
+(kein Push; „gesichert“ erst nach Commit). Zeigt es auf einen übergeordneten
+Ordner: kein Commit, nur Hinweis.
 
 ## 5 · Zwischenstand nach jedem Auftrag
 
-Nach jedem Auftrag, der eine Datei geändert hat (auch eine Frage mit neuer
-Seite oder Lücke), ziehst du die Übergabe nach, ohne sie neu zu schreiben:
-
-- zuerst das Prüfwerkzeug (`agent/ablaeufe/pruefen.md` § 0), danach seine
-  Befunde zu diesem Auftrag beheben;
-- Überschrift mit dem Datum von heute, *Nächster Schritt* neu, ein Satz;
-- unter *Offen* neue Zeilen `Rückfrage:`, `Widerspruch:` und `Entschieden:`
-  ergänzen, erledigte streichen; nach `aufnehmen` gilt § 1 → **Eingang**;
-- die ersten vier Zeilen unter *Nicht vergessen* nach § 1 → **Zahlen**;
-- neue Fristen und vorgemerkte Aufgaben aus dem Log-Eintrag des Auftrags.
-
-Kein Log-Eintrag dafür. Eine Entscheidung der Person und eine errechnete
-Frist warten nicht darauf: Die Zeile schreibst du sofort.
+Nach jedem Auftrag mit Dateiänderung (inkl. neuer Lücke) `UEBERGABE.md`
+kompakt nachziehen (ohne Log-Eintrag): `pruefen.js` + `pruefen.js stand`
+ausführen, *Muss*-Befunde zum Auftrag beheben, Datum + *Nächster Schritt*,
+*Offen*-Zeilen, die vier Zählerzeilen unter *Nicht vergessen* sowie neue
+Fristen/vorgemerkte Aufgaben aktualisieren. Entscheidungen und errechnete
+Fristen sofort eintragen.

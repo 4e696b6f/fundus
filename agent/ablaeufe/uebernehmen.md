@@ -2,86 +2,86 @@
 
 **Wofür:** Alte Notizen und Ordner aus `quellen/bestand/` ins Wiki einbinden.
 
-Die Dateien bleiben (`L01`); zum Aufnehmen legt die Person eine Kopie nach
-`eingang/`. Zuerst liest du `wiki/meta/bestand.md`, falls vorhanden
-(`agent/regeln/SCHEMA.md` → *Bestand*).
+Bestandsdateien bleiben unverändert liegen (`L01`); für volle Aufnahme legt die
+Person eine Kopie nach `quellen/eingang/`. Zuerst `wiki/meta/bestand.md` lesen,
+falls vorhanden (`agent/regeln/SCHEMA.md` → *Bestand*).
 
-## 1 · Inventur
+## 1 · Inventur (lokaler Vorab-Scan)
 
-Jede Datei, auch in Unterordnern, kommt in `bestand.md`, bei großem Bestand
-ordnerweise; sonst schreibst du nur den Log. Dateien und Ordner mit Punkt
-vorn gehören nicht dazu.
+Zuerst lokal scannen, **bevor** du Bestandsdateien öffnest:
 
-- **Dritte:** Beim Lesen prüfst du zuerst auf Angaben über Dritte (`L03`),
-  auch mittelbar (Initialen, Gruppe, Vorfall). Findest du welche, liest du
-  nicht weiter: `zurückgestellt: Personendaten`, als Thema nur die
-  Dokumentart.
-- Dateinamen, die Personendaten tragen könnten, nennst du ohne diesen Teil,
-  tote `[[Links]]` nur als Zahl.
-- Unlesbares wird `nicht lesbar: <Endung>`; Bilder zählst du nur.
+```bash
+node agent/werkzeug/pruefen.js bestand-scan
+```
+
+Das Werkzeug liest `.md`, `.txt` und `.docx` lokal (ohne Inhalte an das Modell
+zu senden), zählt Bilder und tote `[[Links]]`, markiert riskante Dateinamen
+und Personendaten-Muster (`L03`) und erzeugt die Tabellenbasis für
+`wiki/meta/bestand.md`. Dateien und Ordner mit `.` vorn gehören nicht dazu.
+
+- **Dritte (`L03`):** Markierte Dateien nicht öffnen (`zurückgestellt:
+  Personendaten`, als Thema nur die Dokumentart). Stößt du beim späteren Lesen
+  unmarkierter Dateien doch auf mittelbare oder direkte Personendaten
+  (Initialen, Gruppe, Vorfall), sofort stoppen und ebenso zurückstellen.
+- **Dateinamen schützen:** Trägt ein Dateiname Namen, Initialen, Gruppe, Datum
+  oder Vorfall (oder lässt Personendaten erwarten), nennst du ihn nirgends —
+  weder in `bestand.md`, im Log noch in der Antwort (nur `Ordner/ · ohne
+  Namensteil`).
+- **Unlesbares:** Was weder `bestand-scan` noch dein Lese-Werkzeug öffnet,
+  wird `nicht lesbar: <Endung>`. Keine Konverter-Umwege, keine Arbeitskopien.
+- Bei großem Bestand ordnerweise in `bestand.md` führen; Inventur ohne
+  `bestand.md`-Änderung nur ins Log.
 
 ## 2 · Melden
 
-- Zurückgestellte Dateien nennst du der Person zuerst, mit der Art der
-  Angaben, ohne ihren Text; ihren Links folgst du nicht. Lässt der Name
-  einer unlesbaren Datei Personendaten erwarten, sagst du es.
-- Ihre Entscheidung steht beim Status in `wiki/meta/bestand.md`, mit Datum,
-  nicht im Log (`entscheidung`) oder in der Übergabe (`Entschieden:`).
-- Nach einer Freigabe gilt `L03` weiter, auch in Linktitel und Pfad; eine
-  Modul-Leitplanke geht vor (`agent/leitplanken/FORMAT.md` → *Vorrang*).
-- Pfade mit `#`, `|`, `[` oder `]` und zurückgestellte Dateien, deren Name
-  Personendaten trägt, verlinkst du nicht: Du nennst sie ohne Namensteil
-  und bittest, sie umzubenennen oder herauszunehmen.
+- Zurückgestellte Dateien zuerst nennen, mit Art der Angaben (z. B. „Namen und
+  Gesundheitsangaben“), ohne Inhalt und ohne Namensteil; ihren Links nicht
+  folgen. Auch bei unlesbaren Dateien mit Verdacht im Namen hinweisen.
+- Entscheidungen der Person stehen mit Datum beim Status in `bestand.md`
+  („liegen lassen“ → `ausgelassen`), **nicht** als Log-`entscheidung` oder
+  `Entschieden:` in der Übergabe.
+- Auch nach Freigabe gilt `L03` weiter (Modul-Leitplanken haben Vorrang,
+  `agent/leitplanken/FORMAT.md` → *Vorrang*). Pfade mit `#`, `|`, `[`, `]` oder
+  Personendaten im Namen nie verlinken — um Umbenennung oder Herausnahme
+  bitten.
 
 ## 3 · Vorschlag
 
-In einer Nachricht, dann wartest du auf die Antwort:
+In einer Nachricht, dann auf Antwort warten:
 
-- bis zu fünf Bereiche, geordnet nach `SOUL.md` → *Woran ich gerade
-  arbeite*; neue trägt die Person ein oder lässt sie mit `einrichten`
-  eintragen (`agent/ablaeufe/aufnehmen.md` § 2)
-- Dateien ohne Bereich: `ausgelassen`, einmal nachgefragt
-- Unlesbares: „als PDF speichern und daneben legen“, wo es geht
+- bis zu fünf Bereiche, geordnet nach `SOUL.md` → *Woran ich gerade arbeite*
+  (neue trägt die Person selbst oder per `einrichten` ein)
+- Dateien ohne passenden Bereich: `ausgelassen` (einmal nachfragen)
+- Unlesbares: „als PDF speichern und daneben legen“, wo sinnvoll
 
 ## 4 · Erschließen
 
-In der Reihenfolge aus § 3, zuerst höchstens zehn Dateien als Probe, weiter
-nach dem Ja; bei „alles“ ohne Zwischenfrage bis zum Ende, Rückfragen
-gesammelt.
+Nach Antwort ohne neue Rückfrage starten — in Reihenfolge aus § 3, zuerst
+höchstens zehn Dateien als Probe, weiter nach Ja (bei „alles“ durcharbeiten,
+Rückfragen sammeln).
 
-Es entstehen Themenseiten (`begriff`), eine je Gegenstand, nicht je Datei;
-keine `quelle`- und keine `notiz`-Seite, kein kopierter `[!ich]`-Block:
+Es entstehen **nur Themenseiten (`begriff`)**, eine je Gegenstand (nicht je
+Datei; keine `quelle`-/`notiz`-Seiten, **kein `[!ich]`-Block aus dem Bestand**):
 
-1. **Seite:** die bestehende zum Gegenstand fortschreiben, sonst eine
-   `begriff`-Seite im Bereich aus § 3 anlegen (`agent/regeln/SCHEMA.md`),
-   mit `gegenposition:`. Zwei Dateien gleichen Inhalts nennst du der Person
-   als Dublette.
-2. **Kernaussagen:** was die Dateien sagen, in eigenen Worten, je mit der
-   Datei als Fundstelle und in `quellen:`.
-3. **`## Im Bestand`:** jede Datei des Gegenstands als Link mit einem Satz
-   von dir.
-4. **Stimme der Person:** Ihre Anmerkungen und Notizen verlinkst du, statt
-   sie zu kopieren. Eigene Erfahrung steht als „laut deiner Notiz [[…]]“
-   neben der Aussage, nicht in `widersprueche.md`.
-5. **Widerspruch** zweier Dateien oder zu einer Seite: beide Aussagen auf
-   der Themenseite, `sicherheit: strittig`, Zeile in
-   `wiki/meta/widersprueche.md`.
-6. **Abschluss:** Gegenlinks, Belegprobe (`agent/regeln/SCHEMA.md` →
-   *Belegprobe*), ein neuer Bereich in den Index. Heißt die Seite anders
-   als die Notiz, die sie im Kern erschließt, kommt deren Name in
-   `aliases:`.
-
-Eine fertige Seite, ohne Kopf (`type: begriff`, `stimme: agent`, beide
-Dateien in `quellen:`, `aliases: ['MV-Checkliste']`):
+1. **Seite:** Bestehende Themenseite fortschreiben oder neue `begriff`-Seite
+   nach `agent/regeln/SCHEMA.md` (mit `gegenposition:`) anlegen. Zwei Dateien
+   gleichen Inhalts als Dublette melden.
+2. **Kernaussagen & `## Im Bestand`:** Kernaussagen in eigenen Worten mit
+   Bestandsdatei als Fundstelle und in `quellen:`; unter `## Im Bestand` jede
+   Datei des Gegenstands als `[[quellen/bestand/<pfad>|Titel]]` mit einem Satz.
+3. **Stimme der Person:** Notizen/Anmerkungen verlinken, nie kopieren; eigene
+   Erfahrung als „laut deiner Notiz [[…]]“ neben der Aussage (nicht in
+   `widersprueche.md`).
+4. **Widersprüche & Abschluss:** Widersprüche wie `aufnehmen.md` § 4;
+   Gegenlinks, Belegprobe (`SCHEMA.md`), neue Bereiche in `wiki/index.md`,
+   abweichenden Notiznamen in `aliases:`.
 
 ```markdown
 # Einladung zur Mitgliederversammlung
 
 ## Kernaussagen
-- Die Einladung geht in Textform an alle Mitglieder
-  ([[quellen/bestand/Verein/Satzung|Satzung]], § 8).
-- Laut deiner Notiz [[quellen/bestand/Verein/MV-Checkliste|Checkliste]]
-  ging sie zuletzt vier Wochen vorher hinaus.
+- Einladung in Textform an alle Mitglieder ([[quellen/bestand/Verein/Satzung|Satzung]], § 8).
+- Laut deiner Notiz [[quellen/bestand/Verein/MV-Checkliste|Checkliste]] zuletzt vier Wochen vorher versandt.
 
 ## Im Bestand
 - [[quellen/bestand/Verein/Satzung|Satzung]]: regelt Form und Frist.
@@ -93,9 +93,8 @@ Dateien in `quellen:`, `aliases: ['MV-Checkliste']`):
 
 ## 5 · Nach jeder Runde
 
-Status und Zähler in `bestand.md`, Log-Eintrag `bestand` mit `Neu:` und
-`Geändert:` (Inventur: Zähler), dann `agent/ablaeufe/zusammenhaenge.md` für die
-Seiten der Runde (sein § 5 endet mit dem Prüfwerkzeug); an die Person der
-Stand und die Frage nach der nächsten.
-
-Der Bestand zählt nicht bei *Quellen seit letzter Prüfung* und ist kein Stau.
+Status und Zähler in `wiki/meta/bestand.md` aktualisieren, Log-Eintrag
+`bestand` mit `Neu:`/`Geändert:` (zum Bestand nur Zähler, nie Dateinamen),
+danach `agent/ablaeufe/zusammenhaenge.md` für die Seiten der Runde (endet mit
+`pruefen.js`), Stand melden und nach der nächsten Runde fragen. Der Bestand
+zählt nicht bei *Quellen seit letzter Prüfung* und gilt nicht als Stau.

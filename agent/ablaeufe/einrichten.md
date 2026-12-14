@@ -37,7 +37,7 @@ in `SOUL.md` und im Wiki stehen Rollen statt Namen (`L03`). Dann:
 - Du fragst, ob Dienstliches oder Angaben über andere Menschen vorkommen
   werden, außer der Steckbrief beantwortet es. Bei Ja schlägst du vor, `L03`
   in einer eigenen Leitplanke zu verschärfen
-  (`agent/leitplanken/FORMAT.md` → *Verschärfen und abweichen*; Beispiel:
+  (`agent/leitplanken/FORMAT.md` → *Vorrang*; Beispiel:
   „dann nehme ich auch eine Telefonliste des Vorstands nicht auf“), und
   nennst `handbuch/EINRICHTEN.md` → *Bevor du anfängst*.
 

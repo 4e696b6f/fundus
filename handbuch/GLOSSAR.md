@@ -1,26 +1,25 @@
 # Glossar
 
-Sechzehn Wörter, mehr brauchst du für Fundus nicht.
+Die wichtigsten Begriffe in Fundus auf einen Blick.
 
 | Wort | Was es heißt |
 |---|---|
-| **Agent** | Das KI-Programm, das dein Wiki führt. Es liest, schreibt Seiten und hält sich an die Regeln in diesem Ordner. Welches Programm das ist, wählst du selbst ([Programm wählen](EINRICHTEN.md#programm-wählen)); die Regeln sind für alle dieselben. |
-| **Quelle** | Eine Datei, aus der Wissen kommt: Artikel, PDF, eigene Notiz. Neue legst du in `quellen/eingang/`, verarbeitete liegen in `quellen/archiv/`, alte Sammlungen in `quellen/bestand/`. |
-| **Bereich** | Ein Themenordner in `wiki/`, etwa `wiki/garten/`. Mit welchen du anfängst, steht in `SOUL.md`. |
-| **Themenseite** | Die Seite zu einem Thema, über alle Quellen hinweg. Hier schlägst du nach. Die Seiten zu einzelnen Quellen (ihr Name beginnt mit `quelle-`) sind die Belege dazu. |
-| **Leitfrage** | Eine Frage, die dein Wiki einmal beantworten soll. Sie gibt die Richtung vor (`wiki/meta/leitfragen.md`). Als beantwortet gilt sie erst, wenn du Ja sagst. |
-| **Deine Stimme** | Was du selbst geschrieben hast, steht wörtlich in einem farbigen Kasten (`[!ich]`). Der Agent formuliert es nie um. |
-| **Steckbrief** | `EINRICHTUNG.md`: deine Antworten für die Einrichtung. Freiwillig. |
-| **Übergabe** | Der Zettel, den der Agent sich für die nächste Sitzung schreibt (`eigen/gedaechtnis/UEBERGABE.md`). |
-| **Rückfrage** | Eine Frage des Agenten an dich, die noch offen ist. Sie steht in der Übergabe, bis du antwortest. |
-| **Entschieden** | Deine Antwort, in der Übergabe festgehalten mit deinem Satz und dem Datum. Danach fragt der Agent dazu nicht noch einmal. |
-| **Frist** | Ein Termin, der dich betrifft, etwa ein Anmeldeschluss aus einer Quelle oder ein Tag, den der Agent für dich errechnet hat. Fristen stehen in der Übergabe; ist eine vorbei, sagt der Agent es zuerst. |
-| **Leitplanke** | Eine Regel, die immer gilt, etwa: Quellen bleiben unverändert, nichts wird erfunden. |
-| **Belegprobe** | Bevor eine Themenseite, eine Antwort mit Zahl oder ein Text für andere fertig ist, sieht der Agent jede Zahl, jeden Namen und jedes Datum einzeln an der Fundstelle nach. Wochentage und Fristen rechnet er aus, statt sie zu schätzen. |
-| **Prüfwerkzeug** | Ein kleines mitgeliefertes Programm (`agent/werkzeug/pruefen.js`), das nachzählt, was sich nachzählen lässt: Links ins Leere, fehlende Angaben, Daten, Fristen. Der Agent startet es selbst. Denselben Bericht zeigt dir die Ansicht unter „Prüfung“ ([Anleitung](ANSICHT.md#prüfung)); installieren musst du dafür nichts. |
-| **Ausgabe** | Ein Text, den der Agent auf deinen Wunsch für andere schreibt, etwa ein Brief (`ausgaben/`). |
-| **Modul** | Ein fertiges Wissenspaket zu einem Fachgebiet, das du einhängen kannst (`module/`). |
+| **Agent** | Das KI-Programm, das dein Wiki führt. Es liest Quellen, schreibt Seiten und hält sich an die Regeln in diesem Ordner. Welches Programm du nutzt, wählst du selbst ([Programm wählen](EINRICHTEN.md#programm-wählen)); die Regeln gelten für alle gleich. |
+| **Quelle** | Eine Datei, aus der Wissen stammt: Artikel, PDF, eigene Notiz. Neue kommen nach `quellen/eingang/`, verarbeitete liegen in `quellen/archiv/`, ältere Sammlungen in `quellen/bestand/`. |
+| **Bereich** | Ein Themenordner in `wiki/`, etwa `wiki/garten/`. Deine Startbereiche stehen in `SOUL.md`. |
+| **Themenseite** | Eine Seite zu einem Thema, quer über alle Quellen hinweg — hier schlägst du nach. Die einzelnen Quellenseiten (`quelle-…`) dienen als Beleg. |
+| **Leitfrage** | Eine zentrale Frage, die dein Wiki beantworten soll (`wiki/meta/leitfragen.md`). Sie gilt erst als beantwortet, wenn du zustimmst. |
+| **Deine Stimme** | Eigene Notizen und Anmerkungen stehen wörtlich in einem farbigen Kasten (`[!ich]`). Der Agent formuliert sie nie um. |
+| **Steckbrief** | `EINRICHTUNG.md`: deine freiwilligen Angaben für die Einrichtung. |
+| **Übergabe** | Der Stand für die nächste Sitzung (`eigen/gedaechtnis/UEBERGABE.md`). |
+| **Rückfrage** | Eine offene Frage des Agenten an dich; bleibt in der Übergabe, bis du antwortest. |
+| **Entschieden** | Deine Antwort auf eine Rückfrage, festgehalten mit Wortlaut und Datum in der Übergabe, damit der Agent nicht noch einmal fragt. |
+| **Frist** | Ein Termin, der dich betrifft (z. B. ein Anmeldeschluss oder ein errechnetes Datum). Steht in der Übergabe; abgelaufene Fristen meldet der Agent zuerst. |
+| **Leitplanke** | Eine feste Grundregel, etwa: Quellen bleiben unverändert, nichts wird erfunden. |
+| **Belegprobe** | Vor dem Abschluss einer Themenseite, einer Antwort mit Zahlen oder eines Textes für andere prüft der Agent jede Zahl, jeden Namen und jedes Datum direkt an der Fundstelle. Wochentage und Fristen rechnet er aus. |
+| **Prüfwerkzeug** | Das mitgelieferte Skript `agent/werkzeug/pruefen.js`, das automatisch Links, Pflichtfelder, Daten und Fristen prüft. Der Agent startet es selbst; denselben Bericht zeigt die Ansicht unter „Prüfung“ ([Anleitung](ANSICHT.md#prüfung)). |
+| **Ausgabe** | Ein Text, den der Agent auf deinen Auftrag für andere entwirft, etwa ein Brief (`ausgaben/`). |
+| **Modul** | Ein optionales Wissenspaket zu einem Fachgebiet (`module/`). |
 
-Wie fertige Seiten aussehen, zeigen die [Beispiele](beispiele/README.md).
-Alles, was du selbst anpasst, gehört nach `eigen/`. Dort überschreibt es
-kein Update.
+Wie fertige Seiten aussehen, zeigen die [Beispiele](beispiele/README.md). Eigene
+Anpassungen gehören nach `eigen/` — dort bleiben sie bei jedem Update erhalten.

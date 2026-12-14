@@ -1,17 +1,18 @@
 # Steckbrief
 
-Freiwillig. Was du hier aufschreibst, nutzt der Agent, wenn du ihm
-„einrichten“ sagst; was fehlt, fragt er nach. Schreib unter jede Frage, wie
-es dir einfällt, Stichworte genügen. Die Zeilen mit *Beispiel:* darfst du
-stehen lassen. Ausgefüllte Steckbriefe zum Abgucken liegen in
+Dieser Steckbrief ist freiwillig. Wenn du dem Agenten „einrichten“ sagst, nutzt
+er deine Antworten hier und fragt nur nach, was fehlt. Schreib einfach unter
+jede Frage, was dir einfällt — Stichworte genügen, und die *Beispiel:*-Zeilen
+können stehen bleiben. Ausgefüllte Vorlagen zum Abgucken liegen in
 `handbuch/steckbriefe/`.
 
-Bei den Themen hilft dem Agenten: welche anderen Wörter du dafür benutzt
-und ob sich das Thema langsam, mittel oder schnell ändert.
+Bei den Themen helfen zwei Extras: welche anderen Wörter du dafür nutzt und ob
+sich das Thema langsam, mittel oder schnell ändert.
 
-Schreib Rollen statt Namen („meine Teamleitung“, „ein Kind aus der 2b“):
-Was der Agent liest, geht an den Anbieter des KI-Werkzeugs. Ins Wiki schreibt
-er keinen Namen von hier; in dieser Datei bleibt stehen, was du schreibst.
+**Datenschutz:** Nutze Rollen statt Namen („meine Teamleitung“, „ein Kind aus
+der 2b“), weil der Agent diese Datei an seinen Anbieter überträgt. Ins Wiki
+übernimmt er keine Namen von hier; in dieser Datei bleibt dein Text unverändert
+stehen.
 
 ## Wer bist du, und wofür soll das Wiki da sein?
 

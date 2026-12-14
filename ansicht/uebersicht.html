@@ -7,10 +7,10 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>fundus · Ansicht</title>
+<title>Fundus · Ansicht</title>
 <!--
-  fundus · Ansicht (v0)
-  Eine Datei, ohne Netz und ohne Fremdbibliothek. Liest einen fundus-Ordner,
+  Fundus · Ansicht (v0)
+  Eine Datei, ohne Netz und ohne Fremdbibliothek. Liest einen Wiki-Ordner,
   den du im Browser auswählst, und zeigt ihn an. Schreibt nichts, sendet nichts.
   Die Seite „Prüfung“ und agent/werkzeug/pruefen.js benutzen dieselbe Funktion im Kern.
   Aufbau: Stil · Skript „fundus-kern“ (Logik ohne DOM, testbar) ·
@@ -482,11 +482,11 @@ a.mehrdeutig { text-decoration: underline dotted; }
 <a class="sprung" href="#uebersicht" id="sprung">Zum Inhalt</a>
 <header class="kopfzeile">
   <button type="button" id="knopf-menue" aria-controls="seitenleiste" aria-expanded="false" aria-label="Menü öffnen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <span class="kopf-titel" id="kopf-titel">fundus · Ansicht</span>
+  <span class="kopf-titel" id="kopf-titel">Fundus · Ansicht</span>
 </header>
 <div class="schleier" id="schleier" hidden></div>
 <aside class="seitenleiste" id="seitenleiste" aria-label="Seitenleiste">
-  <a class="marke" href="#uebersicht" id="marke"><span id="vault-name">fundus</span><small id="vault-stand">Ansicht</small></a>
+  <a class="marke" href="#uebersicht" id="marke"><span id="vault-name">Fundus</span><small id="vault-stand">Ansicht</small></a>
   <div class="suchfeld" id="gsuche-rahmen" role="search" hidden>
     <svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
     <input type="search" id="gsuche" placeholder="Suchen …" autocomplete="off" spellcheck="false" role="combobox" aria-label="Datei suchen (Taste / oder Strg+K)" aria-expanded="false" aria-controls="gsuche-liste" aria-autocomplete="list">
@@ -494,7 +494,7 @@ a.mehrdeutig { text-decoration: underline dotted; }
     <ul class="suchliste" id="gsuche-liste" role="listbox" aria-label="Treffer" hidden></ul>
   </div>
   <nav class="navi" id="navi" aria-label="Hauptnavigation" hidden></nav>
-  <div class="navi" id="navi-leer"><p class="nav-leer">Noch kein Ordner gewählt. Sobald du deinen fundus-Ordner gewählt hast, steht hier, was ansteht und was dein Wiki weiß.</p></div>
+  <div class="navi" id="navi-leer"><p class="nav-leer">Noch kein Ordner gewählt. Sobald du deinen Wiki-Ordner öffnest, siehst du hier, was ansteht und was in deinem Wiki steht.</p></div>
   <div class="leiste-fuss">
     <div class="fuss-reihe">
       <button type="button" id="knopf-ordner" hidden><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>Ordner wählen</button>
@@ -2259,7 +2259,7 @@ var FundusKern = (function () {
       el('navi').hidden = false; el('navi-leer').hidden = true; el('gsuche-rahmen').hidden = false;
       el('knopf-ordner').hidden = false;
       el('knopf-neu').hidden = !S.griff;
-      document.title = S.idx.vault + ' · fundus';
+      document.title = S.idx.vault + ' · Fundus';
       if (!ROUTEN.test(location.hash)) history.replaceState(null, '', '#uebersicht');
       route();
     });
@@ -2344,7 +2344,7 @@ var FundusKern = (function () {
   }
   function kachel(o) {
     return '<section class="kachel ' + (o.klasse || '') + '"><header class="kachel-kopf"><div class="kachel-label">' + esc(o.label) +
-      (o.zahl != null ? ' <span class="zahl">' + o.zahl + '</span>' : '') + '</div><h2 class="kachel-frage">' + esc(o.frage) + '</h2></header>' +
+      (o.zahl != null ? ' <span class="zahl">' + o.zahl + '</span>' : '') + '</div>' + (o.frage ? '<h2 class="kachel-frage">' + esc(o.frage) + '</h2>' : '') + '</header>' +
       (o.inhalt || '<p class="leer">' + o.leer + '</p>') + (o.fuss || '') + '</section>';
   }
   function inlineVon(doc, md) { return K.inline(md, K.kontext(S.idx, doc, bildUrl)); }
@@ -2535,14 +2535,13 @@ var FundusKern = (function () {
   /* ---------- Start ---------- */
   function zeigeStart() {
     setzeNavi('');
-    var h = '<div class="start"><h1>fundus · Ansicht</h1>' +
-      '<p class="satz">Diese Seite zeigt deinen fundus-Ordner als Arbeitsplatz: was heute ansteht, was im Eingang liegt und was dein Wiki weiß.</p>' +
+    var h = '<div class="start"><h1>Fundus · Ansicht</h1>' +
+      '<p class="satz">Überblick über deinen Wiki-Ordner: Fälligkeiten, Eingang, offene Punkte, Seiten und Module.</p>' +
       '<div class="knoepfe"><button type="button" class="knopf primaer gross" id="start-waehlen">Ordner wählen</button>' +
       (S.letzter ? '<button type="button" class="knopf ton gross" id="start-letzter">Zuletzt: ' + esc(S.letzter.name) + ' — erneut öffnen</button>' : '') + '</div>' +
       (S.fehler ? '<p class="hinweis fehler" role="alert">' + esc(S.fehler) + '</p>' : '') +
-      '<p class="zusicherung">Deine Dateien verlassen den Rechner nicht.</p>' +
-      '<p class="hinweis">Wähle den ganzen fundus-Ordner, den mit <code>AGENTS.md</code> darin. Sagt der Browser dabei „Hochladen“, wird trotzdem nichts hochgeladen: Die Seite liest die Dateien nur in diesem Fenster.</p>' +
-      '<p class="hinweis">Die Ansicht liest nur. Ändern kannst du deine Seiten in Obsidian oder über deinen Agenten.</p></div>';
+      '<p class="zusicherung">Läuft komplett offline — keine Datei verlässt deinen Rechner.</p>' +
+      '<p class="hinweis">Wähle den Hauptordner deines Wikis (den mit <code>AGENTS.md</code>). Auch wenn der Browser „Hochladen“ anzeigt, wird nichts übertragen. Zum Bearbeiten nutzt du Obsidian oder deinen Agenten.</p></div>';
     haupt.innerHTML = h;
     el('start-waehlen').addEventListener('click', ordnerWaehlen);
     var l = el('start-letzter');
@@ -2653,7 +2652,7 @@ var FundusKern = (function () {
     // Eigene Ansichten (L05)
     var ans = S.ansichten || (S.ansichten = K.ansichtenPruefen(idx, referenz()));
     var ansFehler = ans.filter(function (a) { return a.befunde.length; });
-    if (ans.length) h += kachel({ klasse: ansFehler.length ? 'warn' : '', label: 'Eigene Ansichten', zahl: ans.length, frage: 'Bleiben meine Ansichten auf dem Rechner und lesen nur?',
+    if (ans.length) h += kachel({ klasse: ansFehler.length ? 'warn' : '', label: 'Eigene Ansichten', zahl: ans.length,
       inhalt: '<ul class="eintraege">' + ans.map(function (a) {
         return '<li><span class="haupt"><a href="' + docHref(a.pfad) + '" data-datei="' + esc(a.pfad) + '">' + esc(a.name) + '</a><span class="unter">' + esc(a.pfad) +
           (a.befunde.length ? '</span><span class="unter fehler">' + esc(a.befunde.join(' · ')) : '') + '</span></span><span class="neben">' +
@@ -3112,7 +3111,7 @@ var FundusKern = (function () {
           (lf.offen.length ? '<details style="margin-top:8px"><summary>Offen · ' + lf.offen.length + '</summary><ul class="eintraege zeilig">' + lf.offen.map(function (z) { return '<li>' + inlineVon(idx.nachPfad[lf.pfad], z) + '</li>'; }).join('') + '</ul></details>' : '');
       }
     }
-    h += kachel({ label: 'Leitfragen', zahl: lfZahl, frage: 'Wie weit ist mein Wiki bei meinen Fragen?', inhalt: lfInhalt,
+    h += kachel({ label: 'Leitfragen', zahl: lfZahl, inhalt: lfInhalt,
       leer: lf ? 'Noch keine Leitfragen. Sie entstehen beim Einrichten.' : 'Es gibt keine <code>wiki/meta/leitfragen.md</code>.',
       fuss: gezaehlt('Zeilen unter <em>Offen</em> und <em>Beantwortet</em> in <code>wiki/meta/leitfragen.md</code>, je Bereich nach „Bereich:“ in der Zeile.') });
 
@@ -3127,12 +3126,12 @@ var FundusKern = (function () {
         (be.eine.length ? '<details style="margin-top:8px"><summary>Seiten an einer einzigen Quelle · ' + be.eine.length + '</summary><ul class="eintraege zeilig">' + be.eine.map(function (x) { return '<li>' + docLink(idx.nachPfad[x.pfad], x.titel) + ' <span class="typen">' + esc(x.bereich) + '</span></li>'; }).join('') + '</ul></details>' : '') +
         (be.ohne.length ? '<details style="margin-top:8px"><summary>Seiten ohne Beleg · ' + be.ohne.length + '</summary><ul class="eintraege zeilig">' + be.ohne.map(function (x) { return '<li>' + docLink(idx.nachPfad[x.pfad], x.titel) + ' <span class="typen">' + esc(x.bereich) + '</span></li>'; }).join('') + '</ul></details>' : '');
     }
-    h += kachel({ label: 'Belege', zahl: be.seiten || null, frage: 'Worauf ruht mein Wissen?', inhalt: beInhalt,
+    h += kachel({ label: 'Belege', zahl: be.seiten || null, inhalt: beInhalt,
       leer: 'Noch keine Begriffs- oder Akteursseiten.',
       fuss: gezaehlt('je <code>begriff</code>- und <code>akteur</code>-Seite die verlinkten <code>quelle</code>-Seiten (auch unter Verbindungen), die Dateien in <code>quellen:</code> und Links in ein Modul; ohne veraltete Seiten. Brücken, Projekte und Notizen stützen sich auf andere Seiten und zählen nicht. Mehrere Belege sind kein Urteil über ihre Güte.') });
 
     // Beleglage
-    h += kachel({ klasse: 'breit', label: 'Sicherheit', zahl: a.beleglage.summe.gesamt || null, frage: 'Wo ist mein Wissen gut belegt, wo dünn?',
+    h += kachel({ klasse: 'breit', label: 'Sicherheit', zahl: a.beleglage.summe.gesamt || null,
       inhalt: a.beleglage.summe.gesamt ? kreuzTabelle(a.beleglage, { ohne: 'ohne gültige Angabe' }, '') +
         (a.beleglage.ohneBereich ? '<p class="leer" style="margin-top:8px">' + a.beleglage.ohneBereich + ' Seiten liegen direkt in <code>wiki/</code> und gehören zu keinem Bereich; sie fehlen hier.</p>' : '') : '',
       leer: 'Noch keine Seiten in Bereichen.',
@@ -3148,7 +3147,7 @@ var FundusKern = (function () {
         '<h3 style="font-size:var(--t-2);margin:16px 0 4px">Angelegte Seiten · ' + v.angelegt + '</h3>' +
         saeulen(v.monate.map(function (m) { return { label: monatKurz(m.monat), teile: [{ wert: m.angelegt, farbe: '--primaer', titel: 'angelegt' }] }; }), 'Angelegte Seiten je Monat');
     }
-    h += kachel({ klasse: 'breit', label: 'Verlauf', frage: 'Wann ist was dazugekommen?', inhalt: vInhalt, leer: 'Noch keine Einträge im Protokoll und keine Seiten mit <code>created:</code>.',
+    h += kachel({ klasse: 'breit', label: 'Verlauf', inhalt: vInhalt, leer: 'Noch keine Einträge im Protokoll und keine Seiten mit <code>created:</code>.',
       fuss: gezaehlt('Überschriften <code>## [Datum] vorgang</code> in <code>wiki/log.md</code> und <code>created:</code> der Seiten in Bereichen, je Monat, höchstens 24 Monate bis heute.' +
         (v.unbrauchbar ? ' ' + v.unbrauchbar + ' Einträge im Protokoll mit ungültigem Datum oder Datum nach heute sind nicht dabei.' : '')) });
 
@@ -3159,7 +3158,7 @@ var FundusKern = (function () {
         '<ul class="eintraege" style="margin-top:10px">' + fr.monate.reduce(function (l, m) { return l.concat(m.eintraege); }, []).slice(0, 6).map(function (e) {
           var d = idx.nachPfad[e.pfad]; return '<li><span class="haupt">' + (d ? docLink(d, e.titel) : esc(e.titel)) + ' <span class="typen">' + esc(e.art) + '</span></span><span class="neben">' + K.datumDe(e.datum) + '</span></li>';
         }).join('') + '</ul>' : '');
-    h += kachel({ label: 'Fristen', zahl: frSumme || null, frage: 'Was läuft in den nächsten zwölf Monaten ab?', inhalt: frInhalt, klasse: fr.abgelaufen.length ? 'warn' : '',
+    h += kachel({ label: 'Fristen (12 Monate)', zahl: frSumme || null, inhalt: frInhalt, klasse: fr.abgelaufen.length ? 'warn' : '',
       leer: 'In den nächsten zwölf Monaten läuft nichts ab.', fuss: gezaehlt('<code>pruefen_bis:</code> und <code>verfaellt:</code> in Wiki-Seiten, Leitplanken und Modulen; die Art steht neben dem Titel. Leitplanken und Module prüfen ihre Autorinnen und Autoren.') });
 
     // Stimme
@@ -3171,7 +3170,7 @@ var FundusKern = (function () {
           tn.map(function (t) { return z[t] ? '<span title="' + esc(t + ': ' + z[t]) + '" style="width:' + (z[t] / z.gesamt * 100) + '%;background:' + farbe(FARBE[t]) + '"></span>' : ''; }).join('') + '</div></li>';
       }).join('') + '</ul>' + legende([{ name: 'ich', farbe: FARBE.ich }, { name: 'gemischt', farbe: FARBE.gemischt }, { name: 'agent', farbe: FARBE.agent }, { name: 'ohne Angabe', farbe: FARBE.ohne }]);
     }
-    h += kachel({ label: 'Stimme', frage: 'Wie viel davon ist von mir?', inhalt: stInhalt, leer: 'Noch keine Seiten in Bereichen.',
+    h += kachel({ label: 'Stimme', inhalt: stInhalt, leer: 'Noch keine Seiten in Bereichen.',
       fuss: gezaehlt('<code>stimme:</code> der Seiten in Bereichen: <em>ich</em> = deine Notiz, <em>gemischt</em> = mit einem Block in deinen Worten.') });
 
     h += '</div></div>';
@@ -3192,7 +3191,7 @@ var FundusKern = (function () {
       var n = b[s[0]].length;
       return '<li><a href="#pruefung" data-sprung="st-' + s[0] + '" class="' + (n ? TEIL[s[0]][0] : 'gut') + '"><span class="sl"><i></i>' + esc(s[1]) + '</span><span class="sw">' + n + '</span><span class="su">' + (n ? TEIL[s[0]][1] : '✓ ' + TEIL[s[0]][2]) + '</span></a></li>';
     }).join('') + '</ul>';
-    h += '<p class="vorbehalt">Diese Seite prüft, was sich zählen und vergleichen lässt: Links, Felder, Daten, Protokoll, Übergabe. Ob eine Aussage stimmt und gut belegt ist, sieht sie nicht; das prüft dein Agent, wenn du „prüfen“ sagst. Beheben kann die Ansicht nichts, sie liest nur.</p>';
+    h += '<p class="vorbehalt">Diese Seite prüft alles, was sich automatisch zählen und vergleichen lässt: Links, Felder, Daten, Protokoll und Übergabe. Ob Inhalte stimmen und sauber belegt sind, prüft dein Agent auf „prüfen“. Die Ansicht liest nur und ändert keine Dateien.</p>';
     // Je Stufe die Prüfpunkte in der Reihenfolge des Berichts
     var stufen = K.PRUEF_ABSCHNITTE.map(function (s) {
       var folge = [], nach = Object.create(null);
